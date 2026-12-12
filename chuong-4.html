@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="TS. Triệu Kim Lanh">
+<meta name="dcterms.date" content="2026-12-12">
+
+<title>4&nbsp; Chương 4: Mô phỏng Monte Carlo – Tài chính Định lượng (Quantitative Finance)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chuong-3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-554944da459c622dc457c1ed647c448c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chuong-1.html">Nội dung học phần</a></li><li class="breadcrumb-item"><a href="./chuong-4.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chương 4: Mô phỏng Monte Carlo</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Tài chính Định lượng (Quantitative Finance)</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Giới thiệu học phần QF</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Nội dung học phần</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chuong-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chương 1: Giới thiệu về Tài chính định lượng</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chuong-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chương 2: Tài chính định lượng trong quản lý danh mục đầu tư</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chuong-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chương 3: Tài chính định lượng trong lĩnh vực đầu tư</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chuong-4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chương 4: Mô phỏng Monte Carlo</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Nội dung chương</h2>
+   
+  <ul>
+  <li><a href="#mục-tiêu-học-tập-learning-objectives" id="toc-mục-tiêu-học-tập-learning-objectives" class="nav-link active" data-scroll-target="#mục-tiêu-học-tập-learning-objectives">Mục tiêu học tập (Learning Objectives)</a></li>
+  <li><a href="#sec-4-1" id="toc-sec-4-1" class="nav-link" data-scroll-target="#sec-4-1"><span class="header-section-number">4.1</span> Giới thiệu tầm quan trọng của mô phỏng Monte Carlo</a>
+  <ul class="collapse">
+  <li><a href="#sec-4-1-1" id="toc-sec-4-1-1" class="nav-link" data-scroll-target="#sec-4-1-1"><span class="header-section-number">4.1.1</span> Khái niệm</a></li>
+  <li><a href="#sec-4-1-2" id="toc-sec-4-1-2" class="nav-link" data-scroll-target="#sec-4-1-2"><span class="header-section-number">4.1.2</span> Lịch sử</a></li>
+  <li><a href="#sec-4-1-3" id="toc-sec-4-1-3" class="nav-link" data-scroll-target="#sec-4-1-3"><span class="header-section-number">4.1.3</span> Vai trò</a></li>
+  <li><a href="#sec-4-1-4" id="toc-sec-4-1-4" class="nav-link" data-scroll-target="#sec-4-1-4"><span class="header-section-number">4.1.4</span> Ứng dụng</a></li>
+  </ul></li>
+  <li><a href="#sec-4-2" id="toc-sec-4-2" class="nav-link" data-scroll-target="#sec-4-2"><span class="header-section-number">4.2</span> Phương pháp Monte Carlo</a>
+  <ul class="collapse">
+  <li><a href="#sec-4-2-1" id="toc-sec-4-2-1" class="nav-link" data-scroll-target="#sec-4-2-1"><span class="header-section-number">4.2.1</span> Giới thiệu phương pháp Monte Carlo</a></li>
+  <li><a href="#sec-4-2-2" id="toc-sec-4-2-2" class="nav-link" data-scroll-target="#sec-4-2-2"><span class="header-section-number">4.2.2</span> Phân phối đều và biến ngẫu nhiên</a></li>
+  <li><a href="#sec-4-2-3" id="toc-sec-4-2-3" class="nav-link" data-scroll-target="#sec-4-2-3"><span class="header-section-number">4.2.3</span> Tạo đại lượng ngẫu nhiên từ phân phối đều</a></li>
+  <li><a href="#sec-4-2-4" id="toc-sec-4-2-4" class="nav-link" data-scroll-target="#sec-4-2-4"><span class="header-section-number">4.2.4</span> Giả lập sự di chuyển của giá cổ phiếu</a></li>
+  <li><a href="#sec-4-2-5" id="toc-sec-4-2-5" class="nav-link" data-scroll-target="#sec-4-2-5"><span class="header-section-number">4.2.5</span> Tính VaR của danh mục đầu tư</a></li>
+  <li><a href="#sec-4-2-6" id="toc-sec-4-2-6" class="nav-link" data-scroll-target="#sec-4-2-6"><span class="header-section-number">4.2.6</span> Ưu điểm của mô phỏng Monte Carlo</a></li>
+  </ul></li>
+  <li><a href="#sec-4-3" id="toc-sec-4-3" class="nav-link" data-scroll-target="#sec-4-3"><span class="header-section-number">4.3</span> Thực hành trên Python</a></li>
+  <li><a href="#sec-4-4" id="toc-sec-4-4" class="nav-link" data-scroll-target="#sec-4-4"><span class="header-section-number">4.4</span> Tóm tắt chương và Danh mục tài liệu tham khảo</a>
+  <ul class="collapse">
+  <li><a href="#tóm-tắt-các-ý-chính" id="toc-tóm-tắt-các-ý-chính" class="nav-link" data-scroll-target="#tóm-tắt-các-ý-chính"><span class="header-section-number">4.4.1</span> Tóm tắt các ý chính</a></li>
+  <li><a href="#danh-mục-tài-liệu-tham-khảo-chương-4" id="toc-danh-mục-tài-liệu-tham-khảo-chương-4" class="nav-link" data-scroll-target="#danh-mục-tài-liệu-tham-khảo-chương-4"><span class="header-section-number">4.4.2</span> Danh mục tài liệu tham khảo Chương 4</a></li>
+  </ul></li>
+  <li><a href="#sec-4-5" id="toc-sec-4-5" class="nav-link" data-scroll-target="#sec-4-5"><span class="header-section-number">4.5</span> Hệ thống ôn tập và Đánh giá cuối chương</a>
+  <ul class="collapse">
+  <li><a href="#sec-4-5-1" id="toc-sec-4-5-1" class="nav-link" data-scroll-target="#sec-4-5-1"><span class="header-section-number">4.5.1</span> Hệ thống câu hỏi tự luận và bài tập định lượng (Bloom 3–5)</a></li>
+  <li><a href="#sec-4-5-2" id="toc-sec-4-5-2" class="nav-link" data-scroll-target="#sec-4-5-2"><span class="header-section-number">4.5.2</span> Hệ thống trắc nghiệm tương tác trực tuyến ôn tập</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chuong-1.html">Nội dung học phần</a></li><li class="breadcrumb-item"><a href="./chuong-4.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chương 4: Mô phỏng Monte Carlo</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-chuong-4" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chương 4: Mô phỏng Monte Carlo</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Giảng viên</div>
+    <div class="quarto-title-meta-contents">
+             <p>TS. Triệu Kim Lanh </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Đưa lên lần đầu</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">12/12/2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Cập nhật lần cuối</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">12/12/2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="mục-tiêu-học-tập-learning-objectives" class="level2 unnumbered learning-objectives">
+<h2 class="unnumbered anchored" data-anchor-id="mục-tiêu-học-tập-learning-objectives">Mục tiêu học tập (Learning Objectives)</h2>
+<p>Sau khi hoàn thành Chương 4, sinh viên có khả năng:</p>
+<ol type="1">
+<li><strong>Hiểu bản chất và nền tảng toán học (Bloom 1–2):</strong> Trình bày được khái niệm, lịch sử hình thành, vai trò vượt qua “lời nguyền đa chiều” (<em>Curse of Dimensionality</em>) của mô phỏng Monte Carlo cùng nền tảng hội tụ dựa trên Luật số lớn (LLN) và Định lý Giới hạn Trung tâm (CLT), đồng thời phân biệt rõ giữa hai thước đo xác suất <span class="math inline">\(\mathbb{P}\)</span> (thực tế) và <span class="math inline">\(\mathbb{Q}\)</span> (trung lập rủi ro).</li>
+<li><strong>Sinh số ngẫu nhiên và mô phỏng quá trình giá (Bloom 3–4):</strong> Cài đặt được các thuật toán sinh số giả ngẫu nhiên phân phối đều (LCG) và biến đổi sang phân phối mục tiêu (Biến đổi ngược, Box–Muller, Marsaglia Polar, Chấp nhận – Loại bỏ), cũng như giả lập quỹ đạo giá cổ phiếu theo Chuyển động Brown Hình học (GBM) bằng lược đồ Euler–Maruyama và nghiệm giải tích Lognormal.</li>
+<li><strong>Ứng dụng trong định giá và quản trị rủi ro (Bloom 3–5):</strong> Xây dựng được mô hình mô phỏng đa tài sản có tương quan thông qua Phân rã Cholesky (<span class="math inline">\(\mathbf{\Sigma} = \mathbf{L}\mathbf{L}^T\)</span>) trên Python để ước lượng Giá trị chịu rủi ro (<span class="math inline">\(\text{VaR}\)</span>) và Kỳ vọng tổn thất có điều kiện (<span class="math inline">\(\text{CVaR}\)</span>), đồng thời vận dụng được các kỹ thuật giảm phương sai nhằm tăng tốc độ hội tụ.</li>
+</ol>
+</section>
+<section id="sec-4-1" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-4-1"><span class="header-section-number">4.1</span> Giới thiệu tầm quan trọng của mô phỏng Monte Carlo</h2>
+<section id="sec-4-1-1" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="sec-4-1-1"><span class="header-section-number">4.1.1</span> Khái niệm</h3>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Định nghĩa tổng quát
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Mô phỏng Monte Carlo (<em>Monte Carlo Simulation</em>)</strong> là phương pháp giải quyết các bài toán xác suất — hoặc các bài toán tất định có thể quy về xác suất — bằng cách sử dụng máy tính để “tưởng tượng” và tái lập hàng nghìn đến hàng triệu kịch bản ngẫu nhiên nhằm ước lượng các đặc trưng thống kê như kỳ vọng, phương sai, tích phân đa chiều hay xác suất xảy ra của một biến cố. Tên gọi “Monte Carlo” bắt nguồn từ thành phố ven biển Địa Trung Hải nổi tiếng với các sòng bạc ở Monaco, nơi các trò chơi may rủi là nguyên mẫu kinh điển của các thí nghiệm thống kê lặp lại.</p>
+</div>
+</div>
+<p>Ngoài định nghĩa cơ bản trên, các tài liệu chuyên ngành còn hệ thống hóa nhiều khái niệm và biến thể quan trọng sau:</p>
+<ul>
+<li><strong>Cách tiếp cận “Xác suất – Thể tích” (<em>Probability–Volume Analogy</em> – Glasserman):</strong> Trong hình học độ đo, xác suất của một biến cố chính là “thể tích” (độ đo) của tập kết quả thuận lợi chia cho tổng thể tích không gian mẫu. Phương pháp Monte Carlo sử dụng đồng nhất thức này theo chiều ngược lại: muốn tính một tích phân phức tạp (tức tính “thể tích”), ta biến đổi nó thành bài toán tính xác suất hoặc kỳ vọng bằng cách lấy mẫu ngẫu nhiên.</li>
+<li><strong>Monte Carlo dưới góc độ Quá trình ngẫu nhiên (<span class="citation" data-cites="kalos2008">Kalos and Whitlock (<a href="chuong-1.html#ref-kalos2008" role="doc-biblioref">2008</a>)</span>):</strong> Không phải mọi phép sinh số ngẫu nhiên (như tạo dữ liệu giả lập kiểm thử phần mềm hay trò chơi điện tử) đều là Monte Carlo. Một phương pháp chỉ được gọi là Monte Carlo khi nó chủ ý sử dụng số ngẫu nhiên trong một phép tính có cấu trúc của một quá trình ngẫu nhiên để cho ra kết quả định lượng bằng số.</li>
+<li><strong>Monte Carlo Thô / Tiêu chuẩn (<em>Crude / Standard Monte Carlo</em>):</strong> Là dạng cơ bản nhất: lấy mẫu hoàn toàn ngẫu nhiên và độc lập (i.i.d.) trên siêu lập phương đơn vị <span class="math inline">\([0, 1)^d\)</span> rồi lấy trung bình cộng số học để xấp xỉ kỳ vọng <span class="math inline">\(\mathbb{E}[g(X)]\)</span>.</li>
+<li><strong>Quasi-Monte Carlo (QMC) và Randomized QMC (RQMC):</strong> Thay vì dùng số giả ngẫu nhiên, QMC sử dụng các chuỗi điểm tất định có độ sai lệch thấp (<em>low-discrepancy sequences</em> như Sobol, Halton) để phủ đều không gian mẫu, giúp tốc độ hội tụ tăng từ <span class="math inline">\(O(1/\sqrt{N})\)</span> lên gần <span class="math inline">\(O(1/N)\)</span> với các hàm trơn. Tuy nhiên, do điểm tất định không tính được sai số chuẩn thống kê, người ta dịch chuyển ngẫu nhiên chuỗi này tạo thành <em>Randomized QMC</em> (RQMC) để vừa giữ độ hội tụ nhanh vừa đo được khoảng tin cậy.</li>
+<li><strong>Hybrid Monte Carlo (Monte Carlo Lai):</strong> Kết hợp cả hai thế giới: dùng chuỗi sai lệch thấp (QMC) cho các chiều/biến quan trọng đầu tiên và dùng số giả ngẫu nhiên (MC truyền thống) cho các chiều còn lại, khắc phục nhược điểm suy giảm chất lượng của QMC khi số chiều <span class="math inline">\(d\)</span> quá lớn.</li>
+<li><strong>Markov Chain Monte Carlo (MCMC):</strong> Thay vì lấy mẫu độc lập trực tiếp, MCMC xây dựng một chuỗi Markov (trong đó trạng thái tiếp theo <span class="math inline">\(s_t\)</span> chỉ phụ thuộc vào trạng thái hiện tại <span class="math inline">\(s_{t-1}\)</span>, ví dụ thuật toán Metropolis–Hastings hoặc Gibbs Sampler) để hội tụ về phân phối hậu nghiệm phức tạp. Trong tài chính, MCMC đặc biệt hữu ích để ước lượng mô hình biến động ngẫu nhiên đa chiều và dự báo phân phối <span class="math inline">\(\text{VaR}\)</span>.</li>
+<li><strong>Các biến thể chuyên sâu trong kỹ nghệ tài chính:</strong>
+<ul>
+<li><em>Multilevel Monte Carlo (MLMC – <span class="citation" data-cites="giles2008">Giles (<a href="chuong-1.html#ref-giles2008" role="doc-biblioref">2008</a>)</span>):</em> Kết hợp các chuỗi mô phỏng ở nhiều kích thước bước thời gian <span class="math inline">\(\Delta t\)</span> từ thô đến mịn nhằm giảm mạnh chi phí tính toán khi giải phương trình vi phân ngẫu nhiên (SDE).</li>
+<li><em>Least-Squares Monte Carlo (LSM – <span class="citation" data-cites="longstaff2001">Longstaff and Schwartz (<a href="chuong-1.html#ref-longstaff2001" role="doc-biblioref">2001</a>)</span>):</em> Kết hợp mô phỏng đường đi tiến tới tương lai với hồi quy bình phương tối thiểu ngược để định giá quyền chọn kiểu Mỹ/Bermuda có quyền thực hiện sớm.</li>
+<li><em>Weighted Monte Carlo (Avellaneda et al.):</em> Hiệu chỉnh trọng số của các kịch bản mô phỏng để khớp chính xác giá thị trường của các công cụ phái sinh chuẩn.</li>
+<li><em>Quantum Monte Carlo:</em> Ứng dụng thuật toán lượng tử để tăng tốc theo cấp số nhân quá trình mô phỏng hàng triệu kịch bản khi tính CVA, PFE và VaR.</li>
+</ul></li>
+</ul>
+<p>Như vậy, mô phỏng Monte Carlo trong tài chính là một phương pháp tính toán số dựa trên xác suất, sử dụng máy tính để tạo ra hàng nghìn đến hàng triệu kịch bản ngẫu nhiên về sự biến động trong tương lai của các yếu tố thị trường (như giá cổ phiếu, lãi suất, tỷ giá, biến động hay sự kiện vỡ nợ) thông qua các quá trình ngẫu nhiên và phương trình vi phân ngẫu nhiên (SDE). Phương pháp này được cụ thể hóa qua <strong>3 đặc trưng cốt lõi</strong>:</p>
+<ol type="1">
+<li><strong>Cách tiếp cận “Tưởng tượng” đa kịch bản thay cho nghiệm đóng:</strong> Thay vì cố gắng giải trực tiếp các phương trình vi phân đạo hàm riêng (PDE) hoặc tích phân nhiều chiều phức tạp — vốn thường bất khả thi với các sản phẩm tài chính có cấu trúc phức tạp hoặc nhiều tài sản cơ sở — Monte Carlo mô phỏng trực tiếp các quỹ đạo biến động ngẫu nhiên có thể xảy ra của thị trường rồi tính thống kê trên tập mẫu kịch bản thu được.</li>
+<li><strong>Hai nhánh bài toán và Hai thước đo xác suất (<span class="math inline">\(\mathbb{P}\)</span> vs.&nbsp;<span class="math inline">\(\mathbb{Q}\)</span>):</strong>
+<ul>
+<li><em>Định giá công cụ phái sinh (Thước đo trung lập rủi ro <span class="math inline">\(\mathbb{Q}\)</span>):</em> Mô phỏng đường đi giá tài sản với tỷ suất sinh lời kỳ vọng bằng lãi suất phi rủi ro <span class="math inline">\(r\)</span>, sau đó tính giá trị hiện tại của khoản chi trả kỳ vọng (<em>expected payoff</em>) bằng cách chiết khấu về hiện tại.</li>
+<li><em>Quản trị rủi ro và Dự báo danh mục (Thước đo thực tế <span class="math inline">\(\mathbb{P}\)</span>):</em> Mô phỏng lợi suất và các yếu tố rủi ro dựa trên phân phối thực tế của thị trường nhằm khảo sát phân phối lãi/lỗ (P&amp;L), tính Value-at-Risk (<span class="math inline">\(\text{VaR}\)</span>), kiểm định sức chịu đựng (<em>stress testing</em>) hoặc dự báo hiệu quả danh mục.</li>
+</ul></li>
+<li><strong>Tính linh hoạt cao:</strong> Dễ dàng mô hình hóa sự tương quan giữa nhiều tài sản (ví dụ qua phân rã Cholesky hoặc hàm copula), các đặc tính phụ thuộc đường đi (<em>path-dependent</em> như quyền chọn Asian, Barrier) và các hiện tượng thực tế như bước nhảy giá hay rủi ro vỡ nợ.</li>
+</ol>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Phân biệt “Mô phỏng” (Simulation) và “Phương pháp Monte Carlo” (Monte Carlo Method)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Trong tài liệu chuyên ngành, hai thuật ngữ này thường được dùng thay thế cho nhau, nhưng về mặt chặt chẽ toán học:</p>
+<ul>
+<li><strong>Mô phỏng (<em>Simulation</em>):</strong> Là một thí nghiệm lấy mẫu có kiểm soát (thường thực hiện trên máy tính) sử dụng chuỗi các số ngẫu nhiên độc lập có phân phối đều trên <span class="math inline">\([0, 1)\)</span>.</li>
+<li><strong>Phương pháp Monte Carlo (<em>Monte Carlo Method</em>):</strong> Là phương pháp ước lượng giá trị của một tích phân hoặc một tổng dựa trên các giá trị thực nghiệm thu được từ quá trình mô phỏng, khai thác mối liên hệ giữa tích phân với kỳ vọng toán học của một hàm số theo biến ngẫu nhiên.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-4-1-2" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="sec-4-1-2"><span class="header-section-number">4.1.2</span> Lịch sử</h3>
+<p>Sự phát triển của mô phỏng Monte Carlo trải qua các dấu mốc lịch sử quan trọng từ vật lý hạt nhân đến tài chính hiện đại, tóm gọn qua 4 bước chuyển mình lớn:</p>
+<div id="fig-lich-su-mc" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sơ đồ 4 giai đoạn lịch sử phát triển của mô phỏng Monte Carlo: 1777 Kim Buffon, 1930s-1940s Dự án Manhattan, 1977 Phelim Boyle định giá quyền chọn, và 1990s-Nay Quasi-Monte Carlo, LSM, MCMC, MLMC">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lich-su-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/hinh-4-1-lich-su-monte-carlo.png" class="img-fluid figure-img" style="width:100.0%" alt="Sơ đồ 4 giai đoạn lịch sử phát triển của mô phỏng Monte Carlo: 1777 Kim Buffon, 1930s-1940s Dự án Manhattan, 1977 Phelim Boyle định giá quyền chọn, và 1990s-Nay Quasi-Monte Carlo, LSM, MCMC, MLMC">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lich-su-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Hình&nbsp;4.1: Tiến trình lịch sử phát triển của mô phỏng Monte Carlo từ thí nghiệm Kim Buffon (1777) đến tài chính hiện đại.
+</figcaption>
+</figure>
+</div>
+<blockquote class="blockquote">
+<p><strong>Trực giác:</strong> Hãy tưởng tượng bạn muốn tính số <span class="math inline">\(\pi\)</span> mà không nhớ công thức: bạn vẽ một hình vuông cạnh <span class="math inline">\(2\)</span> (diện tích <span class="math inline">\(4\)</span>) và một hình tròn nội tiếp bán kính <span class="math inline">\(1\)</span> (diện tích <span class="math inline">\(\pi\)</span>). Nếu bạn ném phi tiêu hoàn toàn ngẫu nhiên vào hình vuông <span class="math inline">\(N\)</span> lần và đếm số mũi trúng hình tròn, tỷ lệ mũi trúng sẽ xấp xỉ <span class="math inline">\(\pi/4\)</span>. Tuy nhiên, để chính xác tới 6 chữ số thập phân, bạn phải ném tới khoảng <span class="math inline">\(10^{12}\)</span> lần — đó là lý do phương pháp này chậm nhưng cực kỳ vạn năng. Năm 1977, nhà toán học tài chính <span class="citation" data-cites="boyle1977">Boyle (<a href="chuong-1.html#ref-boyle1977" role="doc-biblioref">1977</a>)</span> nhận ra rằng giá quyền chọn cũng chỉ là giá trị hiện tại của khoản chi trả kỳ vọng trong tương lai; thay vì giải phương trình vi phân đạo hàm riêng (PDE) phức tạp, ta chỉ cần cho máy tính tạo hàng chục nghìn kịch bản giá cổ phiếu tương lai rồi lấy trung bình cộng mức lãi của quyền chọn và chiết khấu về hiện tại.</p>
+</blockquote>
+<p>Các cột mốc tiêu biểu được hệ thống hóa trong <a href="#tbl-lich-su-mc" class="quarto-xref">Bảng&nbsp;<span>4.1</span></a>:</p>
+<div id="tbl-lich-su-mc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lich-su-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Bảng&nbsp;4.1: Tiến trình phát triển của phương pháp mô phỏng Monte Carlo từ vật lý đến tài chính
+</figcaption>
+<div aria-describedby="tbl-lich-su-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Giai đoạn</th>
+<th style="text-align: left;">Nhân vật / Công trình tiêu biểu</th>
+<th style="text-align: left;">Đóng góp cốt lõi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1777</strong></td>
+<td style="text-align: left;">Georges-Louis Leclerc (Comte de Buffon)</td>
+<td style="text-align: left;">Thực hiện thí nghiệm “Kim Buffon”: thả cây kim lên sàn có các đường thẳng song song để ước lượng xác suất cắt đường thẳng là <span class="math inline">\(2/\pi\)</span>, từ đó xấp xỉ giá trị số <span class="math inline">\(\pi\)</span> — được xem là phép thử Monte Carlo sơ khai đầu tiên.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Thập niên 1930</strong></td>
+<td style="text-align: left;">Enrico Fermi</td>
+<td style="text-align: left;">Tiến hành các thí nghiệm lấy mẫu số học để nghiên cứu sự khuếch tán và tương tác của hạt neutron trước khi có máy tính điện tử.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Thập niên 1940</strong></td>
+<td style="text-align: left;">Stanislaw Ulam, John von Neumann &amp; Nicholas Metropolis</td>
+<td style="text-align: left;">Trong Dự án Manhattan tại Phòng thí nghiệm Quốc gia Los Alamos, Ulam (lấy cảm hứng từ trò chơi bài solitaire) cùng von Neumann và Metropolis phát triển phương pháp mô phỏng ngẫu nhiên hiện đại; Metropolis là người đặt tên “Monte Carlo”. Năm 1949, Metropolis và Ulam công bố bài báo nền tảng <em>“The Monte Carlo Method”</em>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1977</strong></td>
+<td style="text-align: left;">Phelim Boyle</td>
+<td style="text-align: left;">Công bố bài báo <em>“Options: A Monte Carlo Approach”</em>, lần đầu tiên đưa phương pháp Monte Carlo vào tài chính để định giá quyền chọn bằng cách mô phỏng các đường đi ngẫu nhiên của giá tài sản cơ sở.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Thập niên 1990–Nay</strong></td>
+<td style="text-align: left;">Barrett et al.&nbsp;(1992), Joy, Boyle &amp; Tan (1996), Longstaff &amp; Schwartz (2001), Giles (2008)</td>
+<td style="text-align: left;">Phát triển Quasi-Monte Carlo với các chuỗi sai lệch thấp (Sobol, Halton, Faure) tăng tốc hội tụ; thuật toán Longstaff–Schwartz (LSM) định giá quyền chọn kiểu Mỹ bằng hồi quy bình phương tối thiểu; và Multilevel Monte Carlo giảm chi phí tính toán.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-4-1-3" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="sec-4-1-3"><span class="header-section-number">4.1.3</span> Vai trò</h3>
+<p>Tại sao các ngân hàng đầu tư cần đến những “trang trại máy chủ” (<em>grid computing farms</em>) chạy hàng nghìn lõi CPU để mô phỏng Monte Carlo mỗi đêm? Mô phỏng Monte Carlo giữ vai trò không thể thay thế trong tài chính định lượng hiện đại nhờ các đặc tính toán học sau:</p>
+<ol type="1">
+<li><strong>Vượt qua “Lời nguyền đa chiều” (<em>Curse of Dimensionality</em>):</strong> Khi số lượng tài sản hoặc biến rủi ro (số chiều <span class="math inline">\(d\)</span>) tăng lên, các phương pháp giải số tất định như Sai phân hữu hạn (<em>Finite Difference</em>) hay Tích phân cầu phương (<em>Quadrature</em>) có khối lượng tính toán tăng theo hàm mũ và trở nên bất khả thi. Ngược lại, sai số ước lượng của Monte Carlo hội tụ với tốc độ <span class="math inline">\(O(1/\sqrt{N})\)</span> (trong đó <span class="math inline">\(N\)</span> là số lần mô phỏng) — hoàn toàn độc lập với số chiều <span class="math inline">\(d\)</span> của bài toán (và đạt tới <span class="math inline">\(O(1/N)\)</span> nếu sử dụng chuỗi sai lệch thấp Quasi-Monte Carlo). &gt; <strong>Ví dụ trong tài chính:</strong> Giả sử bạn cần định giá một Quyền chọn giỏ (<em>Basket Option</em>) phụ thuộc vào giá của <span class="math inline">\(d = 10\)</span> cổ phiếu công nghệ khác nhau. Nếu dùng phương pháp lưới Sai phân hữu hạn hoặc Tích phân cầu phương và chia mỗi trục giá thành <span class="math inline">\(100\)</span> điểm, tổng số nút lưới bạn phải tính là <span class="math inline">\(100^{10} = 10^{20}\)</span> điểm — mọi siêu máy tính đều bất lực. Ngược lại, với Monte Carlo, sai số giảm theo tỷ lệ <span class="math inline">\(O(1/\sqrt{N})\)</span> không phụ thuộc vào số chiều <span class="math inline">\(d\)</span>; chỉ cần mô phỏng khoảng <span class="math inline">\(N = 100{,}000\)</span> kịch bản đồng thời cho cả 10 cổ phiếu là có kết quả đáng tin cậy.</li>
+<li><strong>Xử lý bài toán không có nghiệm đóng và định giá các sản phẩm phụ thuộc đường đi (<em>Path-dependent Derivatives</em>):</strong> Monte Carlo dễ dàng giải quyết các cấu trúc tài chính phức tạp mà phương pháp giải tích thất bại, chẳng hạn như các quyền chọn phụ thuộc đường đi (<em>Asian</em>, <em>Barrier</em>, <em>Lookback</em>) hoặc các quá trình biến động ngẫu nhiên (<em>Heston</em>, <em>CEV</em>, <em>Jump-Diffusion</em>, mô hình lãi suất phi Markov như <em>HJM</em>). &gt; <strong>Ví dụ trong tài chính:</strong> Quyền chọn châu Âu chỉ quan tâm giá cổ phiếu <span class="math inline">\(S_T\)</span> tại ngày đáo hạn. Nhưng Quyền chọn châu Á (<em>Asian Option</em>) trả thưởng theo giá trung bình suốt kỳ hạn, hay Quyền chọn rào cản (<em>Barrier Option</em>) sẽ mất hiệu lực nếu giá từng chạm ngưỡng cản tại bất kỳ ngày nào ở giữa kỳ hạn. Công thức Black–Scholes đóng thường không giải được các trường hợp này, trong khi Monte Carlo chỉ việc mô phỏng từng ngày và kiểm tra điều kiện trên mỗi đường đi.</li>
+<li><strong>Đơn giản trong cài đặt, linh hoạt khi thực tế vi phạm giả định chuẩn:</strong> Thuật toán cơ bản rất trực quan và dễ lập trình trên máy tính (từ Excel đến Python), cho phép thay đổi linh hoạt phân phối xác suất (như phân phối đuôi dày Student-<span class="math inline">\(t\)</span>, copula) hoặc bổ sung bước nhảy Poisson mà không cần biến đổi lại toàn bộ hệ phương trình vi phân.</li>
+<li><strong>Dễ mô hình hóa tương quan và tích hợp nhiều yếu tố rủi ro thực tế:</strong> Tính tương quan giữa nhiều tài sản có thể đưa vào thuận tiện thông qua phân rã Cholesky, tạo khung thống nhất để tích hợp rủi ro vỡ nợ (<em>default risk</em>), biến động ngẫu nhiên, cấu trúc phi tuyến của danh mục và kiểm định sức chịu đựng (<em>stress testing</em>).</li>
+<li><strong>Dễ cải thiện độ chính xác, tự đo lường sai số và dễ song song hóa:</strong> Để tăng độ chính xác, người dùng chỉ cần chạy bổ sung thêm kịch bản mới mà không phải bỏ kết quả đã tính trước đó; kết quả tự động đi kèm sai số chuẩn và khoảng tin cậy theo CLT; đồng thời các đường đi độc lập rất dễ chạy song song trên nhiều nhân CPU/GPU.</li>
+</ol>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Hạn chế cần lưu ý
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>So với công thức đóng hoặc sai phân hữu hạn ở bài toán ít chiều (<span class="math inline">\(d \le 3\)</span>), tốc độ tính toán của Monte Carlo thường chậm hơn. Do kết quả mang sai số thống kê ngẫu nhiên, để giảm sai số đi <span class="math inline">\(10\)</span> lần ta phải tăng số lần mô phỏng <span class="math inline">\(N\)</span> lên <span class="math inline">\(100\)</span> lần (hoặc phải áp dụng các kỹ thuật giảm phương sai).</p>
+</div>
+</div>
+</section>
+<section id="sec-4-1-4" class="level3" data-number="4.1.4">
+<h3 data-number="4.1.4" class="anchored" data-anchor-id="sec-4-1-4"><span class="header-section-number">4.1.4</span> Ứng dụng</h3>
+<p>Trong thực tiễn đầu tư, ngân hàng và quản trị rủi ro, mô phỏng Monte Carlo được ứng dụng rộng rãi trong 4 nhóm bài toán chính:</p>
+<div id="fig-ung-dung-mc" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sơ đồ 4 trụ cột ứng dụng Monte Carlo gồm Định giá phái sinh, Quản trị rủi ro VaR/CVaR/CVA, Dự báo và hoạch định tài chính, Hiệu chỉnh mô hình và tối ưu danh mục">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ung-dung-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/hinh-4-2-ung-dung-monte-carlo.png" class="img-fluid figure-img" style="width:100.0%" alt="Sơ đồ 4 trụ cột ứng dụng Monte Carlo gồm Định giá phái sinh, Quản trị rủi ro VaR/CVaR/CVA, Dự báo và hoạch định tài chính, Hiệu chỉnh mô hình và tối ưu danh mục">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ung-dung-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Hình&nbsp;4.2: Bốn trụ cột ứng dụng trọng tâm của mô phỏng Monte Carlo trong tài chính định lượng.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Định giá công cụ tài chính phái sinh (<em>Derivatives Pricing</em>):</strong> Định giá các quyền chọn phức tạp (Asian, Lookback, Barrier, Basket đa tài sản, quyền chọn kiểu Mỹ) dưới thước đo trung lập rủi ro <span class="math inline">\(\mathbb{Q}\)</span> và ước lượng các hệ số nhạy cảm (Greeks). &gt; <em>Ví dụ:</em> Một công ty xuất nhập khẩu mua hợp đồng quyền chọn lãi suất phức tạp (như <em>ratchet</em> hoặc <em>snowball</em> phụ thuộc vào lịch sử lãi suất SOFR trước đó) — Monte Carlo gần như là công cụ duy nhất định giá được ngay các hợp đồng này.</li>
+<li><strong>Quản trị rủi ro danh mục (<em>Portfolio Risk Management</em>):</strong> Ước lượng Value-at-Risk (<span class="math inline">\(\text{VaR}\)</span>), Conditional VaR (<span class="math inline">\(\text{CVaR}\)</span>), thực hiện kiểm định sức chịu đựng (<em>stress testing</em>), mô hình hóa phân phối tổn thất danh mục tín dụng và tính toán điều chỉnh định giá tín dụng (CVA). &gt; <em>Ví dụ:</em> Ngân hàng tính Giá trị điều chỉnh rủi ro tín dụng (CVA) cho danh mục hợp đồng hoán đổi OTC bằng cách mô phỏng hàng nghìn đường đi của yếu tố thị trường từ hiện tại tới ngày đáo hạn để đo lường mức phơi nhiễm kỳ vọng (<em>Expected Exposure</em>) tại từng mốc kiểm tra.</li>
+<li><strong>Dự báo chuỗi giá tài sản và Lập kế hoạch tài chính:</strong> Mô phỏng hàng nghìn quỹ đạo giá cổ phiếu, tỷ giá, lãi suất hoặc giá hàng hóa trong tương lai để đánh giá xác suất đạt mục tiêu lợi nhuận hoặc rủi ro phá sản.</li>
+<li><strong>Hiệu chỉnh mô hình và Thẩm định dự án (<em>Model Calibration &amp; Capital Budgeting</em>):</strong> Hiệu chỉnh các tham số mô hình ngẫu nhiên theo dữ liệu thị trường, thẩm định tính khả thi của dự án đầu tư khi dòng tiền bất định, và tái lấy mẫu đường biên hiệu quả Markowitz (<em>Michaud Resampled Efficiency</em>) để giảm nhạy cảm với nhiễu mẫu.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="sec-4-2" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-4-2"><span class="header-section-number">4.2</span> Phương pháp Monte Carlo</h2>
+<section id="sec-4-2-1" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="sec-4-2-1"><span class="header-section-number">4.2.1</span> Giới thiệu phương pháp Monte Carlo</h3>
+<section id="a.-nền-tảng-toán-học-luật-số-lớn-và-định-lý-giới-hạn-trung-tâm" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="a.-nền-tảng-toán-học-luật-số-lớn-và-định-lý-giới-hạn-trung-tâm">a. Nền tảng toán học: Luật số lớn và Định lý Giới hạn Trung tâm</h4>
+<p>Nền tảng lý thuyết bảo đảm cho mô phỏng Monte Carlo hoạt động chính xác là <strong>Luật số lớn (<em>Law of Large Numbers – LLN</em>)</strong> và <strong>Định lý Giới hạn Trung tâm (<em>Central Limit Theorem – CLT</em>)</strong>.</p>
+<p>Giả sử ta cần tính kỳ vọng <span class="math inline">\(\theta = \mathbb{E}[f(X)]\)</span> (tương ứng với một tích phân đa chiều hoặc giá trị hiện tại kỳ vọng của một khoản thanh toán tài chính). Khi tạo được <span class="math inline">\(N\)</span> mẫu độc lập và có cùng phân phối (i.i.d.) <span class="math inline">\(X_1, X_2, \dots, X_N\)</span>, bộ ước lượng Monte Carlo chuẩn là trung bình mẫu: <span class="math display">\[\hat{\theta}_N = \frac{1}{N} \sum_{i=1}^{N} f(X_i)\]</span></p>
+<ul>
+<li><strong>Theo Luật số lớn (LLN):</strong> Khi <span class="math inline">\(N \to \infty\)</span>, <span class="math inline">\(\hat{\theta}_N\)</span> hội tụ hầu chắc chắn về giá trị thực <span class="math inline">\(\theta\)</span>. (Tương tự như việc tung một đồng xu cân đối <span class="math inline">\(10\)</span> lần tỷ lệ ngửa có thể là <span class="math inline">\(70\%\)</span>, nhưng tung <span class="math inline">\(100{,}000\)</span> lần tỷ lệ này chắc chắn hội tụ sát về <span class="math inline">\(50\%\)</span>).</li>
+<li><strong>Theo Định lý Giới hạn Trung tâm (CLT):</strong> Với <span class="math inline">\(N\)</span> đủ lớn, sai số ước lượng <span class="math inline">\(\hat{\theta}_N - \theta\)</span> xấp xỉ phân phối chuẩn <span class="math inline">\(\mathcal{N}\left(0, \frac{\sigma_f^2}{N}\right)\)</span>, dẫn đến <strong>sai số chuẩn (<em>Standard Error</em>)</strong> của mô phỏng là: <span class="math display">\[\text{SE} = \frac{\hat{\sigma}_f}{\sqrt{N}}\]</span> Nhờ CLT, ta luôn xác định được khoảng tin cậy <span class="math inline">\(95\%\)</span> của kết quả Monte Carlo là <span class="math inline">\(\hat{\theta}_N \pm 1.96 \times \frac{\hat{\sigma}_f}{\sqrt{N}}\)</span>.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Ví dụ tài chính minh họa (Định giá Quyền chọn mua châu Âu):</strong> Giả sử một quyền chọn mua cổ phiếu có giá hiện tại <span class="math inline">\(S_0 = 8\text{ USD}\)</span>, giá thực hiện <span class="math inline">\(K = 10\text{ USD}\)</span>, kỳ hạn <span class="math inline">\(T = 1\text{ năm}\)</span>, lãi suất phi rủi ro <span class="math inline">\(r = 5\%\)</span>, độ biến động <span class="math inline">\(\sigma = 20\%\)</span>.</p>
+<ol type="1">
+<li>Sinh <span class="math inline">\(N = 10{,}000\)</span> số ngẫu nhiên chuẩn tắc <span class="math inline">\(z^{(1)}, \dots, z^{(N)} \sim \mathcal{N}(0, 1)\)</span>.</li>
+<li>Với mỗi kịch bản <span class="math inline">\(n\)</span>, tính giá cổ phiếu cuối kỳ theo thế giới trung lập rủi ro (dùng <span class="math inline">\(r\)</span> thay cho <span class="math inline">\(\mu\)</span>): <span class="math display">\[S_T^{(n)} = 8 \cdot \exp\left[\left(0.05 - \frac{1}{2}(0.20)^2\right)\cdot 1 + 0.20\sqrt{1}\,z^{(n)}\right]\]</span></li>
+<li>Tính khoản chi trả (<em>payoff</em>) tại đáo hạn: <span class="math inline">\(V_T^{(n)} = \max(S_T^{(n)} - 10,\; 0)\)</span>.</li>
+<li>Lấy trung bình cộng tất cả <span class="math inline">\(10{,}000\)</span> khoản chi trả rồi chiết khấu về hiện tại: <span class="math display">\[\hat{V}_0 = e^{-0.05 \times 1} \cdot \frac{1}{10{,}000}\sum_{n=1}^{10{,}000} V_T^{(n)}\]</span></li>
+</ol>
+</blockquote>
+</section>
+<section id="b.-quy-trình-tổng-quát-và-kỹ-thuật-giảm-phương-sai" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="b.-quy-trình-tổng-quát-và-kỹ-thuật-giảm-phương-sai">b. Quy trình tổng quát và Kỹ thuật giảm phương sai</h4>
+<p>Một thuật toán Monte Carlo chuẩn mực gồm 4 bước lặp tuần tự:</p>
+<div id="fig-quy-trinh-tong-quat-mc" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sơ đồ 4 bước quy trình phương pháp Monte Carlo: Mô hình hóa, Sinh số ngẫu nhiên, Đánh giá hàm mục tiêu, và Tổng hợp thống kê">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quy-trinh-tong-quat-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/hinh-4-3-quy-trinh-tong-quat-mc.png" class="img-fluid figure-img" style="width:100.0%" alt="Sơ đồ 4 bước quy trình phương pháp Monte Carlo: Mô hình hóa, Sinh số ngẫu nhiên, Đánh giá hàm mục tiêu, và Tổng hợp thống kê">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quy-trinh-tong-quat-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Hình&nbsp;4.3: Quy trình tổng quát 4 bước lặp của phương pháp mô phỏng Monte Carlo.
+</figcaption>
+</figure>
+</div>
+<p>Để tăng tốc độ hội tụ và thu hẹp khoảng tin cậy mà không cần tăng quá nhiều số lần chạy <span class="math inline">\(N\)</span>, thực hành định lượng thường áp dụng các <strong>kỹ thuật giảm phương sai (<em>Variance Reduction Techniques</em>)</strong>:</p>
+<ul>
+<li><strong>Biến đối ngẫu (<em>Antithetic Variates</em>):</strong> Với mỗi chuỗi cú sốc chuẩn tắc <span class="math inline">\((Z_1, \dots, Z_m)\)</span>, ta chạy thêm một đường đi đối xứng dùng <span class="math inline">\((-Z_1, \dots, -Z_m)\)</span>. Nếu kịch bản thứ nhất rút được cú sốc <span class="math inline">\(Z = +1.8\)</span> (giá tăng mạnh), kịch bản đối ngẫu lập tức dùng <span class="math inline">\(Z' = -1.8\)</span> (giá giảm mạnh); khi gộp cặp hai kịch bản ngược chiều này, các sai lệch ngẫu nhiên cực đoan sẽ tự triệt tiêu lẫn nhau.</li>
+<li><strong>Biến kiểm soát (<em>Control Variates</em>):</strong> Sử dụng một đại lượng có tương quan cao với hàm mục tiêu nhưng đã biết giá trị kỳ vọng giải tích (ví dụ dùng giá Black–Scholes làm biến kiểm soát khi định giá quyền chọn phức tạp).</li>
+<li><strong>Lấy mẫu phân tầng (<em>Stratified Sampling / Latin Hypercube</em>) và Lấy mẫu quan trọng (<em>Importance Sampling</em>):</strong> Tập trung lấy mẫu nhiều hơn vào các vùng phân phối đóng góp lớn (như vùng đuôi thua lỗ khi tính <span class="math inline">\(\text{VaR}\)</span>).</li>
+</ul>
+</section>
+</section>
+<section id="sec-4-2-2" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="sec-4-2-2"><span class="header-section-number">4.2.2</span> Phân phối đều và biến ngẫu nhiên</h3>
+<section id="a.-vai-trò-hạt-nhân-của-phân-phối-đều-u0-1" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="a.-vai-trò-hạt-nhân-của-phân-phối-đều-u0-1">a. Vai trò hạt nhân của Phân phối đều <span class="math inline">\(U(0, 1)\)</span></h4>
+<p>Mọi quy trình mô phỏng biến ngẫu nhiên trên máy tính — từ phân phối chuẩn, phân phối mũ cho đến phân phối Student-<span class="math inline">\(t\)</span> — đều xuất phát từ một viên gạch nền tảng duy nhất: dãy các biến ngẫu nhiên độc lập có phân phối đều trên khoảng <span class="math inline">\([0, 1)\)</span> (hoặc <span class="math inline">\((0, 1]\)</span>), ký hiệu <span class="math inline">\(U \sim U(0, 1)\)</span>. Trong lập trình thực tế cần tránh sinh ra đúng giá trị <span class="math inline">\(0\)</span> vì các phép biến đổi như <span class="math inline">\(\ln(0)\)</span> sẽ gây lỗi tràn số.</p>
+<blockquote class="blockquote">
+<p><strong>Ví dụ tài chính dùng trực tiếp <span class="math inline">\(U(0, 1)\)</span>:</strong> Giả sử một trái phiếu doanh nghiệp có xác suất vỡ nợ (PD) trong 1 năm là <span class="math inline">\(2\%\)</span>. Trong mỗi kịch bản Monte Carlo, ta rút một số <span class="math inline">\(U \sim U(0, 1)\)</span>: nếu <span class="math inline">\(U \le 0.02\)</span>, doanh nghiệp vỡ nợ (tính tổn thất tín dụng); nếu <span class="math inline">\(U &gt; 0.02\)</span>, doanh nghiệp tồn tại.</p>
+</blockquote>
+</section>
+<section id="b.-số-giả-ngẫu-nhiên-pseudorandom-numbers-và-bộ-sinh-đồng-nhất-tuyến-tính-lcg" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="b.-số-giả-ngẫu-nhiên-pseudorandom-numbers-và-bộ-sinh-đồng-nhất-tuyến-tính-lcg">b. Số giả ngẫu nhiên (<em>Pseudorandom Numbers</em>) và Bộ sinh đồng nhất tuyến tính (LCG)</h4>
+<p>Máy tính là thiết bị tất định, nên thực chất không tự tạo ra số ngẫu nhiên thuần túy mà dùng thuật toán đệ quy tất định khởi đầu từ một <strong>hạt giống (<em>seed</em>)</strong> <span class="math inline">\(X_0\)</span> để tạo ra chuỗi số giả ngẫu nhiên (PRNG). Nhờ lưu giữ <em>seed</em>, chuyên viên kiểm định mô hình rủi ro tại ngân hàng có thể tái lập chính xác y hệt kết quả mô phỏng <span class="math inline">\(\text{VaR}\)</span> của ngày hôm trước để đối chiếu (<em>reproducibility</em>).</p>
+<p>Phương pháp cổ điển và phổ biến nhất là <strong>Bộ sinh đồng nhất tuyến tính (<em>Linear Congruential Generator – LCG</em>)</strong> do Lehmer giới thiệu năm 1949: <span class="math display">\[X_{n+1} = (a X_n + c) \bmod m, \qquad U_{n+1} = \frac{X_{n+1}}{m} \in [0, 1)\]</span></p>
+<ul>
+<li><span class="math inline">\(m &gt; 0\)</span>: số chia (<em>modulus</em>), quyết định chu kỳ lặp tối đa của bộ sinh (chu kỳ tối đa không thể vượt quá <span class="math inline">\(m\)</span>).</li>
+<li><span class="math inline">\(a\)</span>: hệ số nhân (<em>multiplier</em>, <span class="math inline">\(0 &lt; a &lt; m\)</span>).</li>
+<li><span class="math inline">\(c\)</span>: số gia (<em>increment</em>, <span class="math inline">\(0 \le c &lt; m\)</span>; nếu <span class="math inline">\(c = 0\)</span> gọi là bộ sinh nhân tuyến tính).</li>
+<li><span class="math inline">\(X_0\)</span>: hạt giống ban đầu (<em>seed</em>, <span class="math inline">\(0 \le X_0 &lt; m\)</span>).</li>
+</ul>
+<div id="fig-lcg-vs-mersenne" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Biểu đồ tán xạ so sánh cấu trúc mạng tinh thể 5 đường thẳng song song của LCG tham số nhỏ và phân bố phủ đều của bộ sinh Mersenne Twister">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lcg-vs-mersenne-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/hinh-4-4-so-sanh-lcg-mersenne.png" class="img-fluid figure-img" style="width:100.0%" alt="Biểu đồ tán xạ so sánh cấu trúc mạng tinh thể 5 đường thẳng song song của LCG tham số nhỏ và phân bố phủ đều của bộ sinh Mersenne Twister">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lcg-vs-mersenne-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Hình&nbsp;4.4: So sánh phân bố điểm trong không gian hai chiều giữa bộ sinh LCG tham số nhỏ và Mersenne Twister (MT19937).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="c.-hạn-chế-của-lcg-và-các-bộ-sinh-hiện-đại" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="c.-hạn-chế-của-lcg-và-các-bộ-sinh-hiện-đại">c.&nbsp;Hạn chế của LCG và các bộ sinh hiện đại</h4>
+<p>Dù chạy rất nhanh và dễ cài đặt, LCG truyền thống có hai nhược điểm nghiêm trọng: (1) <strong>Chu kỳ hữu hạn</strong> nếu <span class="math inline">\(m\)</span> nhỏ; và (2) <strong>Cấu trúc mạng tinh thể (<em>Lattice Structure</em>)</strong> — khi ghép các số liên tiếp từ LCG thành điểm trong không gian <span class="math inline">\(t\)</span> chiều, chúng có xu hướng nằm trên các siêu phẳng song song cách đều nhau (ví dụ bộ sinh <code>RANDU</code> chỉ nằm trên 15 siêu phẳng trong không gian 3D). Để khắc phục, thực hành hiện đại sử dụng bộ tham số Park &amp; Miller (<span class="math inline">\(m = 2^{31}-1, a = 16{,}807, c = 0\)</span>) hoặc bộ sinh <strong>Mersenne Twister MT19937</strong> (Matsumoto &amp; Nishimura, 1998) có chu kỳ khổng lồ <span class="math inline">\(2^{19937}-1\)</span> và phân bố đồng đều tới <span class="math inline">\(623\)</span> chiều (mặc định trong Python/NumPy).</p>
+</section>
+</section>
+<section id="sec-4-2-3" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="sec-4-2-3"><span class="header-section-number">4.2.3</span> Tạo đại lượng ngẫu nhiên từ phân phối đều</h3>
+<p>Từ nguồn số giả ngẫu nhiên <span class="math inline">\(U \sim U(0, 1)\)</span>, có 3 phương pháp kinh điển để biến đổi thành biến ngẫu nhiên <span class="math inline">\(X\)</span> theo phân phối xác suất mục tiêu:</p>
+<div id="fig-bien-doi-phan-phoi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sơ đồ phân nhánh 3 phương pháp tạo biến ngẫu nhiên từ phân phối đều U(0,1): Biến đổi ngược, Box-Muller và Marsaglia Polar, Chấp nhận - Loại bỏ">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bien-doi-phan-phoi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/hinh-4-5-bien-doi-phan-phoi.png" class="img-fluid figure-img" style="width:100.0%" alt="Sơ đồ phân nhánh 3 phương pháp tạo biến ngẫu nhiên từ phân phối đều U(0,1): Biến đổi ngược, Box-Muller và Marsaglia Polar, Chấp nhận - Loại bỏ">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bien-doi-phan-phoi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Hình&nbsp;4.5: Ba phương pháp kinh điển biến đổi nguồn số giả ngẫu nhiên đều sang phân phối xác suất mục tiêu.
+</figcaption>
+</figure>
+</div>
+<section id="phương-pháp-biến-đổi-ngược-inverse-transform-method" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="phương-pháp-biến-đổi-ngược-inverse-transform-method">1. Phương pháp Biến đổi ngược (<em>Inverse Transform Method</em>)</h4>
+<p>Đây là phương pháp trực tiếp và ưu việt nhất khi hàm phân phối tích lũy (CDF) <span class="math inline">\(F_X(x)\)</span> có dạng giải tích khả nghịch. Với <span class="math inline">\(U \sim U(0, 1)\)</span>, đặt <span class="math inline">\(X = F_X^{-1}(U)\)</span> (hoặc nghịch đảo tổng quát <span class="math inline">\(F_X^{\leftarrow}(u) = \inf\{x : F_X(x) \ge u\}\)</span>), khi đó: <span class="math display">\[P(X \le x) = P\big(F_X^{-1}(U) \le x\big) = P\big(U \le F_X(x)\big) = F_X(x)\]</span></p>
+<ul>
+<li><strong>Phân phối Mũ với tham số <span class="math inline">\(\lambda &gt; 0\)</span>:</strong> Có <span class="math inline">\(F_X(x) = 1 - e^{-\lambda x}\)</span>, suy ra công thức sinh mẫu: <span class="math display">\[X = -\frac{1}{\lambda} \ln(1 - U) \quad \text{(hoặc } -\frac{1}{\lambda}\ln U\text{)}\]</span> &gt; <em>Ví dụ 1 (Thời gian vỡ nợ – Phân phối Mũ):</em> Giả sử cường độ vỡ nợ của một công ty là <span class="math inline">\(\lambda = 0.05/\text{năm}\)</span> (trung bình 20 năm vỡ nợ 1 lần). Rút được <span class="math inline">\(U = 0.80\)</span>, thời gian vỡ nợ mô phỏng là: &gt; <span class="math display">\[T_{\text{default}} = -\frac{1}{0.05}\ln(1 - 0.80) = -20 \times (-1.6094) \approx 32.19\text{ năm}\]</span></li>
+<li><strong>Phân phối Rời rạc (Chuyển bậc tín dụng):</strong> Trong 1 năm, một trái phiếu hạng BBB có xác suất giữ nguyên BBB là <span class="math inline">\(90\%\)</span>, lên A là <span class="math inline">\(6\%\)</span>, xuống BB là <span class="math inline">\(3\%\)</span>, vỡ nợ D là <span class="math inline">\(1\%\)</span>. Chia đoạn <span class="math inline">\([0, 1)\)</span> thành 4 khoảng: <span class="math inline">\([0, 0.90)\)</span>, <span class="math inline">\([0.90, 0.96)\)</span>, <span class="math inline">\([0.96, 0.99)\)</span>, <span class="math inline">\([0.99, 1.0)\)</span>. Nếu rút <span class="math inline">\(U = 0.94\)</span>, trái phiếu được nâng hạng lên A.</li>
+<li><strong>Hạn chế với Phân phối Chuẩn:</strong> Hàm CDF <span class="math inline">\(\Phi(x)\)</span> của phân phối chuẩn không có biểu thức nghịch đảo giải tích sơ cấp, nên việc dùng biến đổi ngược đòi hỏi thuật toán xấp xỉ số hoặc tìm nghiệm lặp.</li>
+</ul>
+</section>
+<section id="phương-pháp-boxmuller-1958-và-phương-pháp-cực-marsaglia" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="phương-pháp-boxmuller-1958-và-phương-pháp-cực-marsaglia">2. Phương pháp Box–Muller (1958) và Phương pháp Cực Marsaglia</h4>
+<ul>
+<li><strong>Phương pháp Box–Muller:</strong> Để sinh chính xác các biến ngẫu nhiên Chuẩn tắc <span class="math inline">\(\mathcal{N}(0, 1)\)</span>, lấy đầu vào là 2 số đều độc lập <span class="math inline">\(U_1, U_2 \sim U(0, 1]\)</span> biến đổi qua tọa độ cực để trả về đồng thời 2 biến chuẩn tắc độc lập <span class="math inline">\(Z_1, Z_2\)</span>: <span class="math display">\[Z_1 = \sqrt{-2 \ln U_1} \cos(2\pi U_2), \qquad Z_2 = \sqrt{-2 \ln U_1} \sin(2\pi U_2)\]</span> Sau đó, để thu được biến phân phối chuẩn tổng quát <span class="math inline">\(X \sim \mathcal{N}(\mu, \sigma^2)\)</span>, ta biến đổi tuyến tính: <span class="math inline">\(X = \mu + \sigma Z\)</span>.</li>
+<li><strong>Phương pháp Cực Marsaglia (<em>Marsaglia Polar Rejection</em>):</strong> Khắc phục nhược điểm tính hàm lượng giác <span class="math inline">\(\sin\)</span> và <span class="math inline">\(\cos\)</span> tốn thời gian CPU của Box–Muller bằng cách:
+<ol type="1">
+<li>Sinh hai số độc lập <span class="math inline">\(V_1, V_2 \sim U(-1, 1)\)</span> và tính <span class="math inline">\(W = V_1^2 + V_2^2\)</span>.</li>
+<li>Nếu <span class="math inline">\(W \ge 1\)</span> (hoặc <span class="math inline">\(W = 0\)</span>), loại bỏ và lặp lại bước 1 (xác suất chấp nhận điểm rơi vào hình tròn đơn vị là <span class="math inline">\(\pi/4 \approx 78.5\%\)</span>).</li>
+<li>Nếu <span class="math inline">\(W &lt; 1\)</span>, tính ngay cặp biến chuẩn tắc độc lập: <span class="math display">\[Z_1 = V_1 \sqrt{\frac{-2\ln W}{W}}, \qquad Z_2 = V_2 \sqrt{\frac{-2\ln W}{W}}\]</span></li>
+</ol></li>
+</ul>
+</section>
+<section id="phương-pháp-chấp-nhận-loại-bỏ-acceptancerejection-và-xấp-xỉ-clt" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="phương-pháp-chấp-nhận-loại-bỏ-acceptancerejection-và-xấp-xỉ-clt">3. Phương pháp Chấp nhận – Loại bỏ (<em>Acceptance–Rejection</em>) và Xấp xỉ CLT</h4>
+<ul>
+<li><strong>Chấp nhận – Loại bỏ (John von Neumann):</strong> Dùng khi hàm mật độ mục tiêu <span class="math inline">\(f(x)\)</span> phức tạp nhưng bị chặn trên bởi <span class="math inline">\(M \cdot g(x)\)</span> với <span class="math inline">\(g(x)\)</span> là mật độ dễ lấy mẫu và <span class="math inline">\(M \ge 1\)</span>. Ta sinh <span class="math inline">\(Y \sim g\)</span> và <span class="math inline">\(U \sim U(0, 1)\)</span>; nếu <span class="math inline">\(U \le \frac{f(Y)}{M \cdot g(Y)}\)</span> thì chấp nhận <span class="math inline">\(X = Y\)</span>, ngược lại loại bỏ và thử lại (xác suất chấp nhận mỗi lần thử là <span class="math inline">\(1/M\)</span>).</li>
+<li><strong>Xấp xỉ nhanh theo Định lý Giới hạn Trung tâm:</strong> Cộng <span class="math inline">\(12\)</span> biến đều độc lập <span class="math inline">\(U_1, \dots, U_{12} \sim U(0, 1)\)</span> rồi trừ đi <span class="math inline">\(6\)</span>: <span class="math inline">\(Z = \sum_{i=1}^{12} U_i - 6\)</span> sẽ có kỳ vọng <span class="math inline">\(0\)</span>, phương sai <span class="math inline">\(1\)</span>, xấp xỉ <span class="math inline">\(\mathcal{N}(0, 1)\)</span> trên đoạn <span class="math inline">\([-6, 6]\)</span> (nhưng kém chính xác ở vùng đuôi so với Box–Muller).</li>
+</ul>
+<p>Trong tài chính (như dự báo giá tài sản hoặc định giá quyền chọn), cơ chế vận hành của Monte Carlo diễn ra theo chu trình 5 bước khép kín:</p>
+<div id="fig-chu-trinh-5-buoc-mc" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sơ đồ 5 bước vận hành mô phỏng Monte Carlo trong tài chính từ thiết lập mô hình, sinh số chuẩn tắc, mô phỏng N quỹ đạo, tính payoff đến tổng hợp thống kê và đo sai số chuẩn">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-chu-trinh-5-buoc-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/hinh-4-6-chu-trinh-5-buoc-mc.png" class="img-fluid figure-img" style="width:100.0%" alt="Sơ đồ 5 bước vận hành mô phỏng Monte Carlo trong tài chính từ thiết lập mô hình, sinh số chuẩn tắc, mô phỏng N quỹ đạo, tính payoff đến tổng hợp thống kê và đo sai số chuẩn">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chu-trinh-5-buoc-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Hình&nbsp;4.6: Chu trình 5 bước khép kín vận hành mô phỏng Monte Carlo trong định giá và quản trị rủi ro tài chính.
+</figcaption>
+</figure>
+</div>
+<blockquote class="blockquote">
+<p><strong>Ví dụ tính tay từng bước mô phỏng một quỹ đạo giá cổ phiếu theo tuần:</strong> Giả sử một cổ phiếu có giá hiện tại <span class="math inline">\(S_0 = \$30\)</span>, tỷ suất sinh lời kỳ vọng năm <span class="math inline">\(\mu = 0.12\)</span> (<span class="math inline">\(12\%\)</span>), độ biến động năm <span class="math inline">\(\sigma = 0.20\)</span> (<span class="math inline">\(20\%\)</span>), và bước thời gian là 1 tuần (<span class="math inline">\(\Delta t = 1/52 \approx 0.0192\)</span> năm).</p>
+<ul>
+<li><em>Bước 1 – Lập phương trình cập nhật giá:</em> Áp dụng quá trình Itô rời rạc <span class="math inline">\(\Delta S = \mu S \Delta t + \sigma S \varepsilon \sqrt{\Delta t}\)</span>: <span class="math display">\[\Delta S = (0.12)(S)(0.0192) + (0.20)(S)(\varepsilon)\sqrt{0.0192} = 0.002304\,S + 0.027713\,S\,\varepsilon\]</span> Suy ra: <span class="math inline">\(S_{t+1} = (1.002304)\,S_t + (0.027713)\,S_t\,\varepsilon\)</span>.</li>
+<li><em>Bước 2 &amp; 3 – Rút số ngẫu nhiên <span class="math inline">\(\varepsilon \sim \mathcal{N}(0, 1)\)</span> và tính nối tiếp qua từng tuần:</em>
+<ul>
+<li>Tuần 1 (<span class="math inline">\(\varepsilon_1 = 0.26\)</span>): <span class="math inline">\(S_1 = (1.002304)(30) + (0.027713)(30)(0.26) = 30.0691 + 0.2162 = \mathbf{\$30.29}\)</span>.</li>
+<li>Tuần 2 (<span class="math inline">\(\varepsilon_2 = 0.72\)</span>): <span class="math inline">\(S_2 = (1.002304)(30.29) + (0.027713)(30.29)(0.72) = 30.3598 + 0.6044 = \mathbf{\$30.96}\)</span>.</li>
+<li>Tuần 3 (<span class="math inline">\(\varepsilon_3 = -0.43\)</span>): <span class="math inline">\(S_3 = (1.002304)(30.96) + (0.027713)(30.96)(-0.43) = 31.0313 - 0.3689 = \mathbf{\$30.66}\)</span>.</li>
+</ul></li>
+<li><em>Bước 4 &amp; 5:</em> Quá trình đệ quy chạy tiếp đến tuần thứ 52 để thu được một giá dự báo <span class="math inline">\(S_{52}\)</span>, sau đó lặp lại hàng triệu lần và lấy trung bình cộng theo Luật số lớn.</li>
+</ul>
+</blockquote>
+</section>
+</section>
+<section id="sec-4-2-4" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="sec-4-2-4"><span class="header-section-number">4.2.4</span> Giả lập sự di chuyển của giá cổ phiếu</h3>
+<section id="a.-mô-hình-chuyển-động-brown-hình-học-geometric-brownian-motion-gbm" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="a.-mô-hình-chuyển-động-brown-hình-học-geometric-brownian-motion-gbm">a. Mô hình Chuyển động Brown Hình học (<em>Geometric Brownian Motion – GBM</em>)</h4>
+<p>Được Paul Samuelson (1965) đề xuất nhằm bảo đảm giá cổ phiếu luôn dương và là nền tảng của mô hình Black–Scholes, biến động giá cổ phiếu <span class="math inline">\(S_t\)</span> theo thời gian liên tục được mô tả bởi phương trình vi phân ngẫu nhiên (SDE): <span class="math display">\[dS_t = \mu S_t\,dt + \sigma S_t\,dW_t \quad \Longleftrightarrow \quad \frac{dS_t}{S_t} = \underbrace{\mu\,dt}_{\text{Xu hướng kỳ vọng}} + \underbrace{\sigma\,dW_t}_{\text{Nhiễu ngẫu nhiên}}\]</span></p>
+<ul>
+<li><span class="math inline">\(\mu\)</span>: tỷ suất sinh lời kỳ vọng hàng năm (<em>drift</em> — trong bài toán định giá phái sinh trung lập rủi ro <span class="math inline">\(\mathbb{Q}\)</span>, <span class="math inline">\(\mu\)</span> được thay bằng lãi suất phi rủi ro <span class="math inline">\(r\)</span>).</li>
+<li><span class="math inline">\(\sigma\)</span>: độ biến động hàng năm (<em>volatility</em>).</li>
+<li><span class="math inline">\(W_t\)</span>: chuyển động Brown chuẩn (quá trình Wiener), với gia số <span class="math inline">\(dW_t = W_{t+\Delta t} - W_t \sim \mathcal{N}(0, \Delta t)\)</span>, được mô phỏng bằng <span class="math inline">\(\sqrt{\Delta t}\,Z_t\)</span> với <span class="math inline">\(Z_t \sim \mathcal{N}(0, 1)\)</span>.</li>
+</ul>
+<div id="fig-quy-dao-gbm" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Biểu đồ mô phỏng quỹ đạo giá cổ phiếu theo mô hình GBM dS_t = mu S_t dt + sigma S_t dW_t cùng biểu đồ phân phối xác suất Lognormal tại thời điểm T">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quy-dao-gbm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/hinh-4-7-quy-dao-gbm.png" class="img-fluid figure-img" style="width:100.0%" alt="Biểu đồ mô phỏng quỹ đạo giá cổ phiếu theo mô hình GBM dS_t = mu S_t dt + sigma S_t dW_t cùng biểu đồ phân phối xác suất Lognormal tại thời điểm T">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quy-dao-gbm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Hình&nbsp;4.7: Minh họa các quỹ đạo mô phỏng giá cổ phiếu theo Chuyển động Brown Hình học (GBM) và phân phối Lognormal tại thời điểm đáo hạn.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="b.-hai-phương-pháp-rời-rạc-hóa-trên-lưới-thời-gian" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="b.-hai-phương-pháp-rời-rạc-hóa-trên-lưới-thời-gian">b. Hai phương pháp rời rạc hóa trên lưới thời gian</h4>
+<p>Chia khoảng thời gian <span class="math inline">\([0, T]\)</span> thành <span class="math inline">\(m\)</span> bước thời gian đều nhau có độ dài <span class="math inline">\(\Delta t = T/m\)</span>, hai lược đồ rời rạc hóa tiêu chuẩn được đối chiếu trong <a href="#tbl-roi-rac-hoa-gbm" class="quarto-xref">Bảng&nbsp;<span>4.2</span></a>:</p>
+<div id="tbl-roi-rac-hoa-gbm" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-roi-rac-hoa-gbm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Bảng&nbsp;4.2: So sánh hai phương pháp rời rạc hóa mô hình Chuyển động Brown Hình học (GBM)
+</figcaption>
+<div aria-describedby="tbl-roi-rac-hoa-gbm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Phương pháp</th>
+<th style="text-align: left;">Công thức cập nhật tại bước <span class="math inline">\(t \to t + \Delta t\)</span></th>
+<th style="text-align: left;">Đặc điểm và Độ chính xác</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Rời rạc hóa Euler–Maruyama</strong> (<em>Euler Scheme</em>)</td>
+<td style="text-align: left;"><span class="math display">\[S_{t+\Delta t} = S_t + \mu S_t \Delta t + \sigma S_t \sqrt{\Delta t}\,Z_t\]</span></td>
+<td style="text-align: left;">Tổng quát cho mọi SDE, dễ cài đặt, nhưng có sai số rời rạc hóa bậc <span class="math inline">\(O(\Delta t)\)</span> và có thể tạo giá âm nếu <span class="math inline">\(\Delta t\)</span> lớn. (Để tăng độ chính xác cho SDE tổng quát có thể dùng lược đồ Milstein).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Nghiệm giải tích Lognormal</strong> (<em>Exact Solution qua Bổ đề Itô</em>)</td>
+<td style="text-align: left;"><span class="math display">\[S_{t+\Delta t} = S_t \exp\left[\left(\mu - \frac{1}{2}\sigma^2\right)\Delta t + \sigma\sqrt{\Delta t}\,Z_t\right]\]</span></td>
+<td style="text-align: left;">Thu được bằng cách áp dụng Bổ đề Itô cho <span class="math inline">\(\ln S_t\)</span> (xuất hiện số hạng hiệu chỉnh <span class="math inline">\(-\frac{1}{2}\sigma^2\)</span>). Không có sai số rời rạc hóa theo <span class="math inline">\(\Delta t\)</span> và bảo đảm <span class="math inline">\(S_t &gt; 0\)</span> tuyệt đối.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<blockquote class="blockquote">
+<p><strong>Ví dụ tài chính từng bước (Theo tuần, <span class="math inline">\(\Delta t = 1/52\)</span> năm):</strong> Giả sử cổ phiếu có <span class="math inline">\(S_0 = 100\text{ nghìn đồng}\)</span>, <span class="math inline">\(\mu = 12\%\)</span>, <span class="math inline">\(\sigma = 20\%\)</span>, <span class="math inline">\(\Delta t = 1/52 \approx 0.01923\text{ năm}\)</span> (<span class="math inline">\(\sqrt{\Delta t} \approx 0.13868\)</span>), hai cú sốc chuẩn tắc rút được là <span class="math inline">\(Z_1 = +1.2\)</span> và <span class="math inline">\(Z_2 = -0.8\)</span>:</p>
+<ul>
+<li><em>Theo Euler–Maruyama:</em>
+<ul>
+<li>Tuần 1: <span class="math inline">\(S_1 = 100 \times (1 + 0.12 \times 0.01923 + 0.20 \times 0.13868 \times 1.2) = 100 \times 1.03559 = \mathbf{103.56}\)</span>.</li>
+<li>Tuần 2: <span class="math inline">\(S_2 = 103.56 \times (1 + 0.00231 + 0.02774 \times (-0.8)) = 103.56 \times 0.98012 = \mathbf{101.50}\)</span>.</li>
+</ul></li>
+<li><em>Theo Nghiệm Lognormal chính xác:</em>
+<ul>
+<li>Tuần 1: <span class="math inline">\(S_1 = 100 \times \exp\big[(0.12 - 0.02)\times 0.01923 + 0.02774 \times 1.2\big] = 100 \times e^{0.03521} = \mathbf{103.58}\)</span>. Nhờ hàm mũ <span class="math inline">\(\exp(\cdot)\)</span>, ngay cả khi gặp cú sốc sập sàn cực đoan <span class="math inline">\(Z = -40\)</span>, giá cổ phiếu vẫn luôn dương (<span class="math inline">\(S_t &gt; 0\)</span>).</li>
+</ul></li>
+</ul>
+</blockquote>
+</section>
+</section>
+<section id="sec-4-2-5" class="level3" data-number="4.2.5">
+<h3 data-number="4.2.5" class="anchored" data-anchor-id="sec-4-2-5"><span class="header-section-number">4.2.5</span> Tính VaR của danh mục đầu tư</h3>
+<section id="a.-khái-niệm-value-at-risk-textvar-và-conditional-var-textcvar" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="a.-khái-niệm-value-at-risk-textvar-và-conditional-var-textcvar">a. Khái niệm Value-at-Risk (<span class="math inline">\(\text{VaR}\)</span>) và Conditional VaR (<span class="math inline">\(\text{CVaR}\)</span>)</h4>
+<ul>
+<li><strong>Value-at-Risk (<span class="math inline">\(\text{VaR}_{1-\alpha}\)</span>):</strong> Là ước lượng mức thua lỗ tối đa của một danh mục đầu tư trong một khoảng thời gian nắm giữ <span class="math inline">\(\tau\)</span> (ví dụ 1 ngày hoặc 10 ngày) tại một mức độ tin cậy <span class="math inline">\(1-\alpha\)</span> (thường là <span class="math inline">\(95\%\)</span> hoặc <span class="math inline">\(99\%\)</span>). Chẳng hạn, <span class="math inline">\(\text{VaR}_{95\%}\)</span> 1 ngày bằng <span class="math inline">\(1\text{ tỷ VNĐ}\)</span> nghĩa là chỉ có <span class="math inline">\(5\%\)</span> xác suất danh mục lỗ vượt quá <span class="math inline">\(1\text{ tỷ VNĐ}\)</span> trong ngày tiếp theo.</li>
+<li><strong>Conditional VaR (<span class="math inline">\(\text{CVaR}_{1-\alpha}\)</span> / Expected Shortfall):</strong> Là mức thua lỗ trung bình trong các kịch bản xấu nhất mà mức lỗ đã vượt qua ngưỡng <span class="math inline">\(\text{VaR}\)</span>. Khác với <span class="math inline">\(\text{VaR}\)</span> (không thỏa mãn tính cộng dưới <em>sub-additivity</em> trong một số trường hợp), <span class="math inline">\(\text{CVaR}\)</span> là thước đo rủi ro mạch lạc (<em>coherent risk measure</em>) và phản ánh đầy đủ độ khốc liệt của vùng đuôi tổn thất.</li>
+</ul>
+</section>
+<section id="b.-xử-lý-tương-quan-đa-tài-sản-bằng-phân-rã-cholesky-cholesky-decomposition" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="b.-xử-lý-tương-quan-đa-tài-sản-bằng-phân-rã-cholesky-cholesky-decomposition">b. Xử lý tương quan đa tài sản bằng Phân rã Cholesky (<em>Cholesky Decomposition</em>)</h4>
+<p>Đối với danh mục gồm <span class="math inline">\(k\)</span> tài sản có ma trận hiệp phương sai <span class="math inline">\(\mathbf{\Sigma}\)</span> (kích thước <span class="math inline">\(k \times k\)</span>, đối xứng và xác định dương), ta không thể mô phỏng từng tài sản độc lập vì sẽ làm triệt tiêu rủi ro tương quan giả tạo và ước lượng <span class="math inline">\(\text{VaR}\)</span> thấp hơn thực tế. Thay vào đó, ta áp dụng <strong>Phân rã Cholesky</strong>: <span class="math display">\[\mathbf{\Sigma} = \mathbf{L}\mathbf{L}^T\]</span> Trong đó <span class="math inline">\(\mathbf{L}\)</span> là ma trận tam giác dưới (<em>lower triangular matrix</em>). Nếu <span class="math inline">\(\mathbf{z} = (z_1, \dots, z_k)^T\)</span> là vectơ gồm <span class="math inline">\(k\)</span> biến chuẩn tắc độc lập <span class="math inline">\(\mathcal{N}(0, 1)\)</span>, thì vectơ biến đổi: <span class="math display">\[\mathbf{x} = \mathbf{L}\mathbf{z}\]</span> sẽ là vectơ ngẫu nhiên đa biến có đúng ma trận hiệp phương sai <span class="math inline">\(\mathbf{\Sigma}\)</span>, bởi vì <span class="math inline">\(\text{Cov}(\mathbf{L}\mathbf{z}) = \mathbf{L}\text{Cov}(\mathbf{z})\mathbf{L}^T = \mathbf{L}\mathbf{I}\mathbf{L}^T = \mathbf{\Sigma}\)</span>.</p>
+</section>
+<section id="c.-thuật-toán-5-bước-tính-var-cvar-danh-mục-bằng-monte-carlo" class="level4 unnumbered">
+<h4 class="unnumbered anchored" data-anchor-id="c.-thuật-toán-5-bước-tính-var-cvar-danh-mục-bằng-monte-carlo">c.&nbsp;Thuật toán 5 bước tính VaR &amp; CVaR danh mục bằng Monte Carlo</h4>
+<div id="fig-quy-trinh-var-cholesky" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sơ đồ 5 bước tính VaR và CVaR danh mục đa tài sản: Ước lượng tham số, Phân rã Cholesky, Tạo N kịch bản tương quan, Định giá danh mục và Trích xuất phân vị VaR/CVaR">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quy-trinh-var-cholesky-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/hinh-4-8-quy-trinh-var-cholesky.png" class="img-fluid figure-img" style="width:100.0%" alt="Sơ đồ 5 bước tính VaR và CVaR danh mục đa tài sản: Ước lượng tham số, Phân rã Cholesky, Tạo N kịch bản tương quan, Định giá danh mục và Trích xuất phân vị VaR/CVaR">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quy-trinh-var-cholesky-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Hình&nbsp;4.8: Quy trình 5 bước ước lượng VaR và CVaR danh mục đa tài sản có tương quan bằng Phân rã Cholesky và mô phỏng Monte Carlo.
+</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Ước lượng tham số:</strong> Từ dữ liệu lợi suất lịch sử, tính vectơ lợi suất kỳ vọng <span class="math inline">\(\boldsymbol{\mu}\)</span> và ma trận hiệp phương sai <span class="math inline">\(\mathbf{\Sigma}\)</span> (quy đổi theo kỳ hạn nắm giữ <span class="math inline">\(\tau\)</span>).</li>
+<li><strong>Phân rã Cholesky:</strong> Tìm ma trận tam giác dưới <span class="math inline">\(\mathbf{L}\)</span> sao cho <span class="math inline">\(\mathbf{\Sigma} = \mathbf{L}\mathbf{L}^T\)</span>.</li>
+<li><strong>Mô phỏng <span class="math inline">\(N\)</span> kịch bản tương quan:</strong> Với mỗi kịch bản <span class="math inline">\(i = 1, \dots, N\)</span>, sinh vectơ chuẩn độc lập <span class="math inline">\(\mathbf{z}^{(i)} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})\)</span> và tạo vectơ lợi suất tương quan <span class="math inline">\(\mathbf{r}^{(i)} = \boldsymbol{\mu} + \mathbf{L}\mathbf{z}^{(i)}\)</span>.</li>
+<li><strong>Định giá lại danh mục:</strong> Tính tỷ suất sinh lời danh mục <span class="math inline">\(R_p^{(i)} = \mathbf{w}^T \mathbf{r}^{(i)}\)</span> và mức thay đổi giá trị <span class="math inline">\(\Delta V_p^{(i)} = V_0 \cdot R_p^{(i)}\)</span> trên tất cả <span class="math inline">\(N\)</span> kịch bản.</li>
+<li><strong>Trích xuất phân vị <span class="math inline">\(\text{VaR}\)</span> và <span class="math inline">\(\text{CVaR}\)</span>:</strong> Sắp xếp <span class="math inline">\(N\)</span> giá trị <span class="math inline">\(\Delta V_p^{(i)}\)</span> từ lỗ nặng nhất đến lãi lớn nhất; <span class="math inline">\(\text{VaR}_{1-\alpha}\)</span> là phân vị thứ <span class="math inline">\(\alpha\)</span> (tính theo giá trị dương của khoản lỗ), và <span class="math inline">\(\text{CVaR}_{1-\alpha}\)</span> là trung bình của các khoản lỗ vượt quá ngưỡng <span class="math inline">\(\text{VaR}\)</span>.</li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Ví dụ tài chính tính tay nhanh với 2 tài sản:</strong> Một danh mục <span class="math inline">\(100\text{ triệu đồng}\)</span> đầu tư <span class="math inline">\(50\%\)</span> vào Cổ phiếu A (<span class="math inline">\(\sigma_A = 2\%/\text{ngày}\)</span>) và <span class="math inline">\(50\%\)</span> vào Cổ phiếu B (<span class="math inline">\(\sigma_B = 3\%/\text{ngày}\)</span>), kỳ vọng lợi suất ngày bằng <span class="math inline">\(0\)</span>, hệ số tương quan <span class="math inline">\(\rho = 0.5\)</span>. Từ công thức Cholesky cho 2 biến: <span class="math inline">\(Z_1^* = W_1\)</span> và <span class="math inline">\(Z_2^* = \rho W_1 + \sqrt{1 - \rho^2} W_2\)</span>. Nếu trong một kịch bản ta rút được cặp số chuẩn độc lập <span class="math inline">\(W_1 = -1.5\)</span> và <span class="math inline">\(W_2 = -1.0\)</span>: - Cú sốc tương quan của A: <span class="math inline">\(Z_1^* = -1.5 \implies r_A = 2\% \times (-1.5) = -3.0\%\)</span>. - Cú sốc tương quan của B: <span class="math inline">\(Z_2^* = 0.5(-1.5) + \sqrt{1 - 0.5^2}(-1.0) = -0.75 - 0.866 = -1.616 \implies r_B = 3\% \times (-1.616) = -4.85\%\)</span>. - Lỗ danh mục trong kịch bản này: <span class="math inline">\(R_p = 0.5(-3.0\%) + 0.5(-4.85\%) = -3.925\%\)</span> (tương ứng lỗ <span class="math inline">\(3.925\text{ triệu đồng}\)</span>). Lặp lại <span class="math inline">\(10{,}000\)</span> lần như vậy, ta xếp hạng từ lỗ nặng nhất để đọc ra <span class="math inline">\(\text{VaR}_{95\%}\)</span> và <span class="math inline">\(\text{CVaR}_{95\%}\)</span>.</p>
+</blockquote>
+</section>
+</section>
+<section id="sec-4-2-6" class="level3" data-number="4.2.6">
+<h3 data-number="4.2.6" class="anchored" data-anchor-id="sec-4-2-6"><span class="header-section-number">4.2.6</span> Ưu điểm của mô phỏng Monte Carlo</h3>
+<p>Tổng kết lại, mô phỏng Monte Carlo sở hữu 4 nhóm ưu điểm nổi bật trong tài chính định lượng:</p>
+<ol type="1">
+<li><strong>Giải quyết được các bài toán đa chiều và phi tuyến phức tạp:</strong> Không bị ảnh hưởng bởi “lời nguyền đa chiều” (<span class="math inline">\(O(1/\sqrt{N})\)</span> độc lập với số biến rủi ro <span class="math inline">\(d\)</span>) và xử lý dễ dàng các công cụ phái sinh phụ thuộc đường đi (<em>path-dependent</em>).</li>
+<li><strong>Dễ dàng tích hợp cấu trúc tương quan và phân phối thực tế:</strong> Kết hợp thuận tiện với Phân rã Cholesky, Copula, biến động ngẫu nhiên (<em>Stochastic Volatility</em>) hoặc bước nhảy (<em>Jump-Diffusion</em>).</li>
+<li><strong>Trực quan, dễ lập trình và dễ song song hóa:</strong> Cấu trúc thuật toán mạch lạc, các quỹ đạo độc lập nhau hoàn toàn nên có thể chia nhỏ chạy đồng thời trên nhiều lõi CPU/GPU.</li>
+<li><strong>Tự động cung cấp thước đo sai số thống kê:</strong> Cho phép ước lượng trực tiếp sai số chuẩn <span class="math inline">\(\text{SE} = \hat{\sigma}_f / \sqrt{N}\)</span> và khoảng tin cậy của kết quả mô phỏng.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="sec-4-3" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-4-3"><span class="header-section-number">4.3</span> Thực hành trên Python</h2>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Môi trường thực hành trực tuyến (Google Colab)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sinh viên mở sổ tay lập trình tương tác dưới đây (chọn <em>Tệp &gt; Lưu bản sao trong Drive</em>) để chạy thử nghiệm chương trình tích hợp 3 nội dung cốt lõi của Chương 4:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://colab.research.google.com/"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid figure-img"></a></p>
+<figcaption>Open In Colab</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Chương trình dưới đây tích hợp đầy đủ 3 bài thực hành cốt lõi của Chương 4:</p>
+<ol type="1">
+<li>Tự cài đặt bộ sinh số ngẫu nhiên <strong>LCG</strong> và biến đổi <strong>Box–Muller</strong> tạo biến chuẩn tắc <span class="math inline">\(\mathcal{N}(0, 1)\)</span>.</li>
+<li>Giả lập đường đi giá cổ phiếu theo mô hình <strong>GBM</strong> (đối chiếu nghiệm chính xác Lognormal và Euler–Maruyama).</li>
+<li>Tính <strong><span class="math inline">\(\text{VaR}\)</span> và <span class="math inline">\(\text{CVaR}\)</span></strong> danh mục 3 tài sản có tương quan bằng <strong>Phân rã Cholesky</strong>.</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env python3</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># -*- coding: utf-8 -*-</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">CHƯƠNG 4 - THỰC HÀNH PYTHON: MÔ PHỎNG MONTE CARLO TRONG TÀI CHÍNH ĐỊNH LƯỢNG</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">1. Bộ sinh số ngẫu nhiên LCG &amp; Biến đổi Box-Muller tạo biến ngẫu nhiên Chuẩn N(0, 1)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">2. Giả lập đường đi giá cổ phiếu theo Chuyển động Brown Hình học (GBM)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">3. Tính VaR và CVaR (95%, 99%) cho danh mục đa tài sản có tương quan bằng Phân rã Cholesky</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># =====================================================================</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># PHẦN 1: TỰ CÀI ĐẶT BỘ SINH SỐ LCG &amp; PHƯƠNG PHÁP BOX-MULLER</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># =====================================================================</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lcg_uniform(n, seed<span class="op">=</span><span class="dv">12345</span>, a<span class="op">=</span><span class="dv">16807</span>, c<span class="op">=</span><span class="dv">0</span>, m<span class="op">=</span><span class="dv">2</span><span class="op">**</span><span class="dv">31</span> <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">    Bộ sinh số giả ngẫu nhiên Đồng nhất tuyến tính (Park &amp; Miller LCG).</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">    Trả về mảng n số thực phân phối đều trên (0, 1).</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    u <span class="op">=</span> np.empty(n, dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> seed</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> (a <span class="op">*</span> x <span class="op">+</span> c) <span class="op">%</span> m</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        u[i] <span class="op">=</span> x <span class="op">/</span> m</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> u</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> box_muller_normal(n, seed<span class="op">=</span><span class="dv">12345</span>):</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co">    Sinh n biến ngẫu nhiên Chuẩn tắc N(0, 1) từ phân phối đều bằng Box-Muller.</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    half_n <span class="op">=</span> (n <span class="op">+</span> <span class="dv">1</span>) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    u_all <span class="op">=</span> lcg_uniform(<span class="dv">2</span> <span class="op">*</span> half_n, seed<span class="op">=</span>seed)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    u1 <span class="op">=</span> np.clip(u_all[<span class="dv">0</span>::<span class="dv">2</span>], <span class="fl">1e-12</span>, <span class="fl">1.0</span>)  <span class="co"># Tránh ln(0)</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    u2 <span class="op">=</span> u_all[<span class="dv">1</span>::<span class="dv">2</span>]</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> np.sqrt(<span class="op">-</span><span class="fl">2.0</span> <span class="op">*</span> np.log(u1))</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    theta <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> np.pi <span class="op">*</span> u2</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    z1 <span class="op">=</span> r <span class="op">*</span> np.cos(theta)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    z2 <span class="op">=</span> r <span class="op">*</span> np.sin(theta)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.concatenate([z1, z2])[:n]</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>z_samples <span class="op">=</span> box_muller_normal(<span class="dv">10000</span>, seed<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"[Phần 1 - Box-Muller] Mean = </span><span class="sc">{</span>z_samples<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss"> (kỳ vọng 0.0), "</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"Std = </span><span class="sc">{</span>z_samples<span class="sc">.</span>std()<span class="sc">:.4f}</span><span class="ss"> (kỳ vọng 1.0)"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="co"># =====================================================================</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="co"># PHẦN 2: GIẢ LẬP ĐƯỜNG ĐI GIÁ CỔ PHIẾU THEO MÔ HÌNH GBM</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="co"># =====================================================================</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simulate_gbm_paths(S0<span class="op">=</span><span class="fl">100.0</span>, mu<span class="op">=</span><span class="fl">0.12</span>, sigma<span class="op">=</span><span class="fl">0.25</span>, T<span class="op">=</span><span class="fl">1.0</span>, n_steps<span class="op">=</span><span class="dv">252</span>,</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>                       n_paths<span class="op">=</span><span class="dv">1000</span>, method<span class="op">=</span><span class="st">'exact'</span>, seed<span class="op">=</span><span class="dv">42</span>):</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="co">    Giả lập n_paths đường đi giá cổ phiếu trong thời gian T năm (n_steps bước).</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="co">    method='exact': Nghiệm lognormal chính xác</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="co">    method='euler': Rời rạc hóa Euler-Maruyama</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    dt <span class="op">=</span> T <span class="op">/</span> n_steps</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    paths <span class="op">=</span> np.zeros((n_steps <span class="op">+</span> <span class="dv">1</span>, n_paths))</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>    paths[<span class="dv">0</span>] <span class="op">=</span> S0</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    Z <span class="op">=</span> rng.standard_normal((n_steps, n_paths))</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n_steps <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> method <span class="op">==</span> <span class="st">'exact'</span>:</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>            paths[t] <span class="op">=</span> paths[t <span class="op">-</span> <span class="dv">1</span>] <span class="op">*</span> np.exp((mu <span class="op">-</span> <span class="fl">0.5</span> <span class="op">*</span> sigma<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> dt <span class="op">+</span> sigma <span class="op">*</span> np.sqrt(dt) <span class="op">*</span> Z[t <span class="op">-</span> <span class="dv">1</span>])</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>            paths[t] <span class="op">=</span> paths[t <span class="op">-</span> <span class="dv">1</span>] <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">+</span> mu <span class="op">*</span> dt <span class="op">+</span> sigma <span class="op">*</span> np.sqrt(dt) <span class="op">*</span> Z[t <span class="op">-</span> <span class="dv">1</span>])</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> paths</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>gbm_exact <span class="op">=</span> simulate_gbm_paths(S0<span class="op">=</span><span class="fl">100.0</span>, mu<span class="op">=</span><span class="fl">0.12</span>, sigma<span class="op">=</span><span class="fl">0.25</span>, T<span class="op">=</span><span class="fl">1.0</span>, n_steps<span class="op">=</span><span class="dv">252</span>, n_paths<span class="op">=</span><span class="dv">5000</span>, method<span class="op">=</span><span class="st">'exact'</span>)</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>gbm_euler <span class="op">=</span> simulate_gbm_paths(S0<span class="op">=</span><span class="fl">100.0</span>, mu<span class="op">=</span><span class="fl">0.12</span>, sigma<span class="op">=</span><span class="fl">0.25</span>, T<span class="op">=</span><span class="fl">1.0</span>, n_steps<span class="op">=</span><span class="dv">252</span>, n_paths<span class="op">=</span><span class="dv">5000</span>, method<span class="op">=</span><span class="st">'euler'</span>)</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">[Phần 2 - Giả lập GBM (T=1 năm, S0=100, mu=12%, sigma=25%)]"</span>)</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Kỳ vọng lý thuyết E[S_T] = </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> np<span class="sc">.</span>exp(<span class="fl">0.12</span> <span class="op">*</span> <span class="fl">1.0</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Trung bình Monte Carlo (Exact) = </span><span class="sc">{</span>gbm_exact[<span class="op">-</span><span class="dv">1</span>]<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> | Độ lệch chuẩn = </span><span class="sc">{</span>gbm_exact[<span class="op">-</span><span class="dv">1</span>]<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Trung bình Monte Carlo (Euler) = </span><span class="sc">{</span>gbm_euler[<span class="op">-</span><span class="dv">1</span>]<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> | Độ lệch chuẩn = </span><span class="sc">{</span>gbm_euler[<span class="op">-</span><span class="dv">1</span>]<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="co"># =====================================================================</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="co"># PHẦN 3: TÍNH VAR VÀ CVAR DANH MỤC ĐA TÀI SẢN BẰNG PHÂN RÃ CHOLESKY</span></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="co"># =====================================================================</span></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> monte_carlo_portfolio_var(weights, mean_returns, cov_matrix,</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>                              portfolio_value<span class="op">=</span><span class="dv">1_000_000_000</span>, horizon_days<span class="op">=</span><span class="dv">10</span>,</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>                              n_sims<span class="op">=</span><span class="dv">100_000</span>, seed<span class="op">=</span><span class="dv">42</span>):</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a><span class="co">    Tính VaR và CVaR (Expected Shortfall) cho danh mục đa tài sản bằng</span></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a><span class="co">    phân rã Cholesky và mô phỏng Monte Carlo.</span></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>    weights <span class="op">=</span> np.asarray(weights)</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>    mean_h <span class="op">=</span> np.asarray(mean_returns) <span class="op">*</span> horizon_days</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>    cov_h <span class="op">=</span> np.asarray(cov_matrix) <span class="op">*</span> horizon_days</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Phân rã Cholesky: cov_h = L @ L.T</span></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>    L <span class="op">=</span> np.linalg.cholesky(cov_h)</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Sinh n_sims vectơ chuẩn độc lập Z ~ N(0, I) và tạo tương quan: X = Z @ L.T</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>    Z <span class="op">=</span> rng.standard_normal((n_sims, <span class="bu">len</span>(weights)))</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>    correlated_returns <span class="op">=</span> mean_h <span class="op">+</span> Z <span class="op">@</span> L.T</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Tính lợi suất và P&amp;L của danh mục trên từng kịch bản</span></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>    port_returns <span class="op">=</span> correlated_returns <span class="op">@</span> weights</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>    port_pnl <span class="op">=</span> portfolio_value <span class="op">*</span> port_returns</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> {}</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> conf <span class="kw">in</span> [<span class="fl">0.95</span>, <span class="fl">0.99</span>]:</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>        alpha <span class="op">=</span> <span class="fl">1.0</span> <span class="op">-</span> conf</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>        var_ret <span class="op">=</span> np.percentile(port_returns, alpha <span class="op">*</span> <span class="dv">100</span>)</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>        cvar_ret <span class="op">=</span> port_returns[port_returns <span class="op">&lt;=</span> var_ret].mean()</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>        results[conf] <span class="op">=</span> {</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>            <span class="st">'VaR (%)'</span>: <span class="op">-</span>var_ret <span class="op">*</span> <span class="dv">100</span>,</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>            <span class="st">'VaR (VND)'</span>: <span class="op">-</span>var_ret <span class="op">*</span> portfolio_value,</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>            <span class="st">'CVaR (%)'</span>: <span class="op">-</span>cvar_ret <span class="op">*</span> <span class="dv">100</span>,</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>            <span class="st">'CVaR (VND)'</span>: <span class="op">-</span>cvar_ret <span class="op">*</span> portfolio_value</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> port_returns, port_pnl, results</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="co"># Dữ liệu danh mục 3 tài sản: Cổ phiếu A (40%), Cổ phiếu B (35%), Trái phiếu C (25%)</span></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> [<span class="fl">0.40</span>, <span class="fl">0.35</span>, <span class="fl">0.25</span>]</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>daily_means <span class="op">=</span> [<span class="fl">0.0005</span>, <span class="fl">0.0006</span>, <span class="fl">0.0002</span>]</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>daily_stds <span class="op">=</span> np.array([<span class="fl">0.018</span>, <span class="fl">0.022</span>, <span class="fl">0.005</span>])</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>corr_matrix <span class="op">=</span> np.array([</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.00</span>,  <span class="fl">0.65</span>, <span class="op">-</span><span class="fl">0.20</span>],</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">0.65</span>,  <span class="fl">1.00</span>, <span class="op">-</span><span class="fl">0.15</span>],</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>    [<span class="op">-</span><span class="fl">0.20</span>, <span class="op">-</span><span class="fl">0.15</span>, <span class="fl">1.00</span>]</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>cov_matrix <span class="op">=</span> np.outer(daily_stds, daily_stds) <span class="op">*</span> corr_matrix</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>port_rets, port_pnl, var_res <span class="op">=</span> monte_carlo_portfolio_var(</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>    weights<span class="op">=</span>weights,</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>    mean_returns<span class="op">=</span>daily_means,</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>    cov_matrix<span class="op">=</span>cov_matrix,</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>    portfolio_value<span class="op">=</span><span class="dv">1_000_000_000</span>,  <span class="co"># 1 tỷ VNĐ</span></span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>    horizon_days<span class="op">=</span><span class="dv">10</span>,</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>    n_sims<span class="op">=</span><span class="dv">100_000</span></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">[Phần 3 - Monte Carlo VaR &amp; CVaR (1 tỷ VNĐ, 10 ngày, 100.000 kịch bản)]"</span>)</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> conf, metrics <span class="kw">in</span> var_res.items():</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Độ tin cậy </span><span class="sc">{</span><span class="bu">int</span>(conf<span class="op">*</span><span class="dv">100</span>)<span class="sc">}</span><span class="ss">%: VaR = </span><span class="sc">{</span>metrics[<span class="st">'VaR (%)'</span>]<span class="sc">:.2f}</span><span class="ss">% "</span></span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"(</span><span class="sc">{</span>metrics[<span class="st">'VaR (VND)'</span>]<span class="sc">:,.0f}</span><span class="ss"> VNĐ) | CVaR = </span><span class="sc">{</span>metrics[<span class="st">'CVaR (%)'</span>]<span class="sc">:.2f}</span><span class="ss">% "</span></span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"(</span><span class="sc">{</span>metrics[<span class="st">'CVaR (VND)'</span>]<span class="sc">:,.0f}</span><span class="ss"> VNĐ)"</span>)</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a><span class="co"># =====================================================================</span></span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a><span class="co"># PHẦN 4: TRỰC QUAN HÓA KẾT QUẢ MÔ PHỎNG MONTE CARLO</span></span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a><span class="co"># =====================================================================</span></span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="fl">4.5</span>))</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a><span class="co"># Đồ thị 1: Kiểm chứng phân phối chuẩn từ Box-Muller</span></span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].hist(z_samples, bins<span class="op">=</span><span class="dv">50</span>, density<span class="op">=</span><span class="va">True</span>, color<span class="op">=</span><span class="st">'steelblue'</span>, alpha<span class="op">=</span><span class="fl">0.7</span>, edgecolor<span class="op">=</span><span class="st">'white'</span>)</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>x_grid <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">200</span>)</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(x_grid, (<span class="dv">1</span><span class="op">/</span>np.sqrt(<span class="dv">2</span><span class="op">*</span>np.pi))<span class="op">*</span>np.exp(<span class="op">-</span><span class="fl">0.5</span><span class="op">*</span>x_grid<span class="op">**</span><span class="dv">2</span>), <span class="st">'r-'</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">'Chuẩn tắc N(0,1)'</span>)</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">'1. Mẫu Box-Muller vs. Lý thuyết'</span>)</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a><span class="co"># Đồ thị 2: 30 quỹ đạo giá cổ phiếu mô phỏng theo GBM</span></span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(gbm_exact[:, :<span class="dv">30</span>], lw<span class="op">=</span><span class="fl">1.0</span>, alpha<span class="op">=</span><span class="fl">0.75</span>)</span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(gbm_exact.mean(axis<span class="op">=</span><span class="dv">1</span>), color<span class="op">=</span><span class="st">'black'</span>, lw<span class="op">=</span><span class="fl">2.2</span>, label<span class="op">=</span><span class="st">'Trung bình 5.000 kịch bản'</span>)</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'2. Quỹ đạo giá GBM (1 năm)'</span>)</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">'Ngày giao dịch'</span>)</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">'Giá cổ phiếu'</span>)</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a><span class="co"># Đồ thị 3: Phân phối P&amp;L danh mục và ngưỡng VaR 95%, 99%</span></span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>pnl_mil <span class="op">=</span> port_pnl <span class="op">/</span> <span class="fl">1e6</span>  <span class="co"># Quy đổi ra triệu VNĐ</span></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].hist(pnl_mil, bins<span class="op">=</span><span class="dv">80</span>, density<span class="op">=</span><span class="va">True</span>, color<span class="op">=</span><span class="st">'slategray'</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>var95_mil <span class="op">=</span> <span class="op">-</span>var_res[<span class="fl">0.95</span>][<span class="st">'VaR (VND)'</span>] <span class="op">/</span> <span class="fl">1e6</span></span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>var99_mil <span class="op">=</span> <span class="op">-</span>var_res[<span class="fl">0.99</span>][<span class="st">'VaR (VND)'</span>] <span class="op">/</span> <span class="fl">1e6</span></span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].axvline(var95_mil, color<span class="op">=</span><span class="st">'orange'</span>, ls<span class="op">=</span><span class="st">'--'</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f'VaR 95%: </span><span class="sc">{</span><span class="op">-</span>var95_mil<span class="sc">:.1f}</span><span class="ss"> Tr'</span>)</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].axvline(var99_mil, color<span class="op">=</span><span class="st">'red'</span>, ls<span class="op">=</span><span class="st">'--'</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f'VaR 99%: </span><span class="sc">{</span><span class="op">-</span>var99_mil<span class="sc">:.1f}</span><span class="ss"> Tr'</span>)</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].set_title(<span class="st">'3. Phân phối P&amp;L 10 ngày &amp; VaR'</span>)</span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].set_xlabel(<span class="st">'Lãi / Lỗ (Triệu VNĐ)'</span>)</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="sec-4-4" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-4-4"><span class="header-section-number">4.4</span> Tóm tắt chương và Danh mục tài liệu tham khảo</h2>
+<section id="tóm-tắt-các-ý-chính" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="tóm-tắt-các-ý-chính"><span class="header-section-number">4.4.1</span> Tóm tắt các ý chính</h3>
+<ul>
+<li><strong>Bản chất và nền tảng hội tụ:</strong> Mô phỏng Monte Carlo sử dụng các phép thử ngẫu nhiên lặp lại dựa trên Luật số lớn (LLN) và Định lý Giới hạn Trung tâm (CLT) để ước lượng kỳ vọng, tích phân đa chiều và phân phối rủi ro với tốc độ hội tụ <span class="math inline">\(O(1/\sqrt{N})\)</span> độc lập với số chiều <span class="math inline">\(d\)</span>.</li>
+<li><strong>Sinh số ngẫu nhiên và biến đổi phân phối:</strong> Nền tảng sinh số ngẫu nhiên bắt đầu từ chuỗi số giả ngẫu nhiên phân phối đều <span class="math inline">\(U(0, 1)\)</span> (như bộ sinh LCG hoặc Mersenne Twister) rồi biến đổi sang các phân phối mong muốn thông qua Biến đổi ngược, Box–Muller, Marsaglia Polar hoặc Chấp nhận–Loại bỏ.</li>
+<li><strong>Giả lập giá cổ phiếu theo GBM:</strong> Có thể thực hiện bằng lược đồ rời rạc hóa Euler–Maruyama hoặc nghiệm giải tích Lognormal (bổ sung số hạng hiệu chỉnh Itô <span class="math inline">\(-\frac{1}{2}\sigma^2\)</span> để triệt tiêu sai số bước thời gian và bảo đảm giá luôn dương).</li>
+<li><strong>Quản trị rủi ro danh mục đa tài sản:</strong> Tính <span class="math inline">\(\text{VaR}\)</span> và <span class="math inline">\(\text{CVaR}\)</span> danh mục đa tài sản bằng Monte Carlo sử dụng Phân rã Cholesky (<span class="math inline">\(\mathbf{\Sigma} = \mathbf{L}\mathbf{L}^T\)</span>) để tái lập cấu trúc tương quan giữa các tài sản, từ đó trích xuất phân vị thua lỗ ở độ tin cậy <span class="math inline">\(95\%\)</span> hoặc <span class="math inline">\(99\%\)</span>.</li>
+</ul>
+</section>
+<section id="danh-mục-tài-liệu-tham-khảo-chương-4" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="danh-mục-tài-liệu-tham-khảo-chương-4"><span class="header-section-number">4.4.2</span> Danh mục tài liệu tham khảo Chương 4</h3>
+<ol type="1">
+<li>Dagpunar, J. S. (2007). <em>Simulation and Monte Carlo: With Applications in Finance and MCMC</em>. John Wiley &amp; Sons.</li>
+<li>Davison, M. (2014). <em>Quantitative Finance: A Simulation-Based Introduction Using Excel</em>. Chapman &amp; Hall/CRC.</li>
+<li>Fusai, G., &amp; Roncoroni, A. (2008). <em>Implementing Models in Quantitative Finance: Methods and Cases</em>. Springer.</li>
+<li>Inci, A. C. <em>Contemporary Issues in Quantitative Finance</em>. Routledge.</li>
+<li>Kalos, M. H., &amp; Whitlock, P. A. (2008). <em>Monte Carlo Methods</em> (2nd ed.). Wiley-VCH.</li>
+<li>Karasan, A. (2022). <em>Machine Learning for Financial Risk Management with Python</em>. O’Reilly Media.</li>
+<li>Kelliher, C. (2022). <em>Quantitative Finance with Python: A Practical Guide to Investment Management, Trading, and Financial Engineering</em>. CRC Press.</li>
+<li>Oosterlee, C. W., &amp; Grzelak, L. A. (2019). <em>Mathematical Modeling and Computation in Finance</em>. World Scientific.</li>
+<li>Platen, E. (2006). <em>A Benchmark Approach to Quantitative Finance</em>. Springer.</li>
+<li>Wilmott, P. (2007). <em>Paul Wilmott Introduces Quantitative Finance</em> (2nd ed.). John Wiley &amp; Sons.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="sec-4-5" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-4-5"><span class="header-section-number">4.5</span> Hệ thống ôn tập và Đánh giá cuối chương</h2>
+<section id="sec-4-5-1" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="sec-4-5-1"><span class="header-section-number">4.5.1</span> Hệ thống câu hỏi tự luận và bài tập định lượng (Bloom 3–5)</h3>
+<div class="qf-exercise">
+<p><strong>Câu 1: Tính toán thủ công Bộ sinh số giả ngẫu nhiên LCG và Kiểm tra chu kỳ</strong></p>
+<p>Một bộ sinh số giả ngẫu nhiên Đồng nhất tuyến tính (LCG) được thiết lập với công thức: <span class="math display">\[X_{n+1} = (5X_n + 3) \bmod 16, \qquad U_{n+1} = \frac{X_{n+1}}{16}\]</span> Với hạt giống ban đầu <span class="math inline">\(X_0 = 2\)</span>:</p>
+<ol type="1">
+<li>Hãy tính thủ công lần lượt <span class="math inline">\(5\)</span> số nguyên đầu tiên <span class="math inline">\(X_1, X_2, X_3, X_4, X_5\)</span> và <span class="math inline">\(5\)</span> số ngẫu nhiên <span class="math inline">\(U_1, U_2, U_3, U_4, U_5 \in [0, 1)\)</span>.</li>
+<li>Cho biết chu kỳ lặp tối đa lý thuyết của bộ sinh này là bao nhiêu, và giải thích vì sao trong mô phỏng tài chính thực tế ta không được chọn <span class="math inline">\(m\)</span> nhỏ như <span class="math inline">\(m = 16\)</span>?</li>
+</ol>
+<details class="qf-hint">
+<summary>
+💡 Nhấn để xem Gợi ý từng bước (Mở khi cần)
+</summary>
+<ul>
+<li>
+<strong>Gợi ý 1:</strong> Thay lần lượt <span class="math inline">\(X_n\)</span> vào phép chia lấy dư <span class="math inline">\((5X_n + 3) \bmod 16\)</span>, sau đó chia cho <span class="math inline">\(16\)</span> để chuẩn hóa về <span class="math inline">\([0, 1)\)</span>.
+</li>
+<li>
+<strong>Gợi ý 2:</strong> Chu kỳ lặp tối đa của bộ sinh LCG không thể vượt quá số chia <span class="math inline">\(m\)</span>.
+</li>
+</ul>
+</details>
+<div class="qf-solution-lock">
+<div class="qf-lock-controls">
+<p><strong>🔒 Lời giải chi tiết (Mở khóa sau khi tự hoàn thành):</strong><br> <span style="font-size:0.88rem; color:#475569;">Nhập mã mở khóa do giảng viên cấp trên lớp:</span><br> <input type="password" placeholder="Nhập mã mở khóa..."> <button type="button" onclick="unlockSolution(this, 'QF2026')">Mở khóa lời giải</button></p>
+</div>
+<div class="qf-solution-content">
+<p>
+<strong>Bước 1 (Tính lần lượt theo công thức đệ quy):</strong>
+</p>
+<ul>
+<li>
+<span class="math inline">\(X_1 = (5 \times 2 + 3) \bmod 16 = 13 \bmod 16 = \mathbf{13} \implies U_1 = 13/16 = \mathbf{0.8125}\)</span>
+</li>
+<li>
+<span class="math inline">\(X_2 = (5 \times 13 + 3) \bmod 16 = 68 \bmod 16 = \mathbf{4} \implies U_2 = 4/16 = \mathbf{0.2500}\)</span>
+</li>
+<li>
+<span class="math inline">\(X_3 = (5 \times 4 + 3) \bmod 16 = 23 \bmod 16 = \mathbf{7} \implies U_3 = 7/16 = \mathbf{0.4375}\)</span>
+</li>
+<li>
+<span class="math inline">\(X_4 = (5 \times 7 + 3) \bmod 16 = 38 \bmod 16 = \mathbf{6} \implies U_4 = 6/16 = \mathbf{0.3750}\)</span>
+</li>
+<li>
+<span class="math inline">\(X_5 = (5 \times 6 + 3) \bmod 16 = 33 \bmod 16 = \mathbf{1} \implies U_5 = 1/16 = \mathbf{0.0625}\)</span>
+</li>
+</ul>
+<p>
+<strong>Bước 2 (Giải thích chu kỳ):</strong> Chu kỳ lặp tối đa lý thuyết của LCG không thể vượt quá <span class="math inline">\(m = 16\)</span>. Nếu chọn <span class="math inline">\(m\)</span> nhỏ, chuỗi số sẽ nhanh chóng lặp lại chính nó (gây trùng lặp kịch bản mô phỏng) và các điểm tạo thành sẽ rời rạc, thưa thớt trên cấu trúc mạng tinh thể thay vì xấp xỉ phân phối liên tục <span class="math inline">\(U(0,1)\)</span>.
+</p>
+</div>
+</div>
+</div>
+<div class="qf-exercise">
+<p><strong>Câu 2: Biến đổi số ngẫu nhiên từ Phân phối đều sang Phân phối Mũ và Phân phối Chuẩn (Box–Muller)</strong></p>
+<p>Cho hai số ngẫu nhiên độc lập rút từ phân phối đều trên <span class="math inline">\((0, 1)\)</span> là <span class="math inline">\(U_1 = e^{-2} \approx 0.1353\)</span> và <span class="math inline">\(U_2 = 0.25\)</span>.</p>
+<ol type="1">
+<li>Sử dụng Phương pháp Biến đổi ngược, hãy biến đổi <span class="math inline">\(U_1\)</span> thành một giá trị của biến ngẫu nhiên phân phối Mũ <span class="math inline">\(X \sim \text{Exp}(\lambda = 0.5)\)</span> (sử dụng công thức <span class="math inline">\(X = -\frac{1}{\lambda}\ln U_1\)</span>).</li>
+<li>Sử dụng Phương pháp Box–Muller, hãy tính cặp biến ngẫu nhiên Chuẩn tắc độc lập <span class="math inline">\((Z_1, Z_2)\)</span> từ <span class="math inline">\((U_1, U_2)\)</span>.</li>
+<li>Từ <span class="math inline">\(Z_2\)</span> vừa tính được, hãy biến đổi thành tỷ suất sinh lời năm <span class="math inline">\(R \sim \mathcal{N}(\mu = 10\%, \sigma^2 = 20\%^2)\)</span>.</li>
+</ol>
+<details class="qf-hint">
+<summary>
+💡 Nhấn để xem Gợi ý từng bước (Mở khi cần)
+</summary>
+<ul>
+<li>
+<strong>Gợi ý 1:</strong> Tính <span class="math inline">\(\ln(e^{-2}) = -2\)</span>, sau đó thay vào công thức biến đổi ngược <span class="math inline">\(X = -\frac{1}{\lambda}\ln U_1\)</span>.
+</li>
+<li>
+<strong>Gợi ý 2:</strong> Áp dụng <span class="math inline">\(Z_1 = \sqrt{-2\ln U_1}\cos(2\pi U_2)\)</span> và <span class="math inline">\(Z_2 = \sqrt{-2\ln U_1}\sin(2\pi U_2)\)</span> với <span class="math inline">\(2\pi(0.25) = \pi/2\)</span>.
+</li>
+<li>
+<strong>Gợi ý 3:</strong> Biến đổi tuyến tính <span class="math inline">\(R = \mu + \sigma Z_2\)</span>.
+</li>
+</ul>
+</details>
+<div class="qf-solution-lock">
+<div class="qf-lock-controls">
+<p><strong>🔒 Lời giải chi tiết (Mở khóa sau khi tự hoàn thành):</strong><br> <span style="font-size:0.88rem; color:#475569;">Nhập mã mở khóa do giảng viên cấp trên lớp:</span><br> <input type="password" placeholder="Nhập mã mở khóa..."> <button type="button" onclick="unlockSolution(this, 'QF2026')">Mở khóa lời giải</button></p>
+</div>
+<div class="qf-solution-content">
+<p>
+<strong>Bước 1 (Biến đổi ngược cho phân phối Mũ):</strong> <span class="math inline">\(X = -\frac{1}{0.5} \ln(e^{-2}) = -2 \times (-2) = \mathbf{4.0}\)</span>.
+</p>
+<p>
+<strong>Bước 2 (Box–Muller):</strong> Ta có <span class="math inline">\(\sqrt{-2\ln U_1} = \sqrt{-2 \times (-2)} = \sqrt{4} = 2.0\)</span>, và <span class="math inline">\(2\pi U_2 = 2\pi \times 0.25 = \frac{\pi}{2}\)</span>. Do đó: <span class="math inline">\(Z_1 = 2.0 \times \cos(\pi/2) = \mathbf{0.0}\)</span> và <span class="math inline">\(Z_2 = 2.0 \times \sin(\pi/2) = \mathbf{2.0}\)</span>.
+</p>
+<p>
+<strong>Bước 3 (Biến đổi tuyến tính sang phân phối chuẩn tổng quát):</strong> <span class="math inline">\(R = \mu + \sigma Z_2 = 0.10 + 0.20 \times 2.0 = 0.50 = \mathbf{50\%}\)</span>.
+</p>
+</div>
+</div>
+</div>
+<div class="qf-exercise">
+<p><strong>Câu 3: Giả lập thủ công đường đi giá cổ phiếu theo GBM (So sánh Euler vs.&nbsp;Nghiệm Lognormal)</strong></p>
+<p>Một cổ phiếu có giá hiện tại <span class="math inline">\(S_0 = 50\text{ nghìn đồng}\)</span>, tỷ suất sinh lời kỳ vọng năm <span class="math inline">\(\mu = 12\%\)</span>, độ biến động năm <span class="math inline">\(\sigma = 20\%\)</span>. Xét bước thời gian <span class="math inline">\(\Delta t = 0.25\text{ năm}\)</span> (<span class="math inline">\(1\text{ quý}\)</span>) và hai cú sốc chuẩn tắc rút được liên tiếp là <span class="math inline">\(Z_1 = +0.5\)</span> và <span class="math inline">\(Z_2 = -1.0\)</span>.</p>
+<ol type="1">
+<li>Tính giá cổ phiếu sau quý 1 (<span class="math inline">\(S_1\)</span>) và quý 2 (<span class="math inline">\(S_2\)</span>) bằng phương pháp Rời rạc hóa Euler–Maruyama.</li>
+<li>Tính lại <span class="math inline">\(S_1\)</span> bằng Nghiệm giải tích Lognormal (làm tròn 3 chữ số thập phân). Giải thích ngắn gọn vì sao công thức Lognormal có thêm số hạng <span class="math inline">\(-\frac{1}{2}\sigma^2\)</span>.</li>
+</ol>
+<details class="qf-hint">
+<summary>
+💡 Nhấn để xem Gợi ý từng bước (Mở khi cần)
+</summary>
+<ul>
+<li>
+<strong>Gợi ý 1:</strong> Tính <span class="math inline">\(\sqrt{\Delta t} = \sqrt{0.25} = 0.5\)</span>, <span class="math inline">\(\mu\Delta t = 0.03\)</span>, và <span class="math inline">\(\sigma\sqrt{\Delta t} = 0.10\)</span>, sau đó thay vào <span class="math inline">\(S_{t+\Delta t} = S_t(1 + \mu\Delta t + \sigma\sqrt{\Delta t}Z_t)\)</span>.
+</li>
+<li>
+<strong>Gợi ý 2:</strong> Sử dụng công thức <span class="math inline">\(S_1 = S_0 \exp\big[(\mu - 0.5\sigma^2)\Delta t + \sigma\sqrt{\Delta t}Z_1\big]\)</span> và liên hệ với Bổ đề Itô cho <span class="math inline">\(\ln S_t\)</span>.
+</li>
+</ul>
+</details>
+<div class="qf-solution-lock">
+<div class="qf-lock-controls">
+<p><strong>🔒 Lời giải chi tiết (Mở khóa sau khi tự hoàn thành):</strong><br> <span style="font-size:0.88rem; color:#475569;">Nhập mã mở khóa do giảng viên cấp trên lớp:</span><br> <input type="password" placeholder="Nhập mã mở khóa..."> <button type="button" onclick="unlockSolution(this, 'QF2026')">Mở khóa lời giải</button></p>
+</div>
+<div class="qf-solution-content">
+<p>
+Ta có <span class="math inline">\(\sqrt{\Delta t} = \sqrt{0.25} = 0.5\)</span>, <span class="math inline">\(\mu\Delta t = 0.12 \times 0.25 = 0.03\)</span>, và <span class="math inline">\(\sigma\sqrt{\Delta t} = 0.20 \times 0.5 = 0.10\)</span>.
+</p>
+<p>
+<strong>Bước 1 (Euler–Maruyama):</strong>
+</p>
+<ul>
+<li>
+Quý 1 (<span class="math inline">\(Z_1 = +0.5\)</span>): <span class="math inline">\(S_1 = 50 \times (1 + 0.03 + 0.10 \times 0.5) = 50 \times 1.08 = \mathbf{54.000\text{ nghìn đồng}}\)</span>.
+</li>
+<li>
+Quý 2 (<span class="math inline">\(Z_2 = -1.0\)</span>): <span class="math inline">\(S_2 = 54 \times (1 + 0.03 + 0.10 \times (-1.0)) = 54 \times 0.93 = \mathbf{50.220\text{ nghìn đồng}}\)</span>.
+</li>
+</ul>
+<p>
+<strong>Bước 2 (Nghiệm giải tích Lognormal cho <span class="math inline">\(S_1\)</span>):</strong> <span class="math inline">\(S_1 = 50 \times \exp\big[(0.12 - \frac{1}{2}(0.20)^2)(0.25) + 0.20(0.5)(0.5)\big] = 50 \times e^{0.025 + 0.05} = 50 \times e^{0.075} \approx 50 \times 1.07788 = \mathbf{53.894}\)</span>. <em>Giải thích:</em> Số hạng <span class="math inline">\(-\frac{1}{2}\sigma^2\)</span> xuất hiện do Bổ đề Itô khi lấy vi phân hàm phi tuyến <span class="math inline">\(\ln S_t\)</span> theo quá trình ngẫu nhiên, phản ánh hiệu chỉnh lồi (<em>convexity adjustment</em>) giữa kỳ vọng lợi suất số học và lợi suất logarit.
+</p>
+</div>
+</div>
+</div>
+<div class="qf-exercise">
+<p><strong>Câu 4: Tính toán thủ công Phân rã Cholesky và Tạo lợi suất tương quan cho danh mục 2 tài sản</strong></p>
+<p>Một danh mục gồm 2 tài sản A và B có ma trận hiệp phương sai ngày: <span class="math display">\[\mathbf{\Sigma} = \begin{pmatrix} 0.0004 &amp; 0.0003 \\ 0.0003 &amp; 0.0009 \end{pmatrix}\]</span> (tương ứng <span class="math inline">\(\sigma_A = 0.02\)</span>, <span class="math inline">\(\sigma_B = 0.03\)</span>, hệ số tương quan <span class="math inline">\(\rho = 0.5\)</span>).</p>
+<ol type="1">
+<li>Hãy thực hiện Phân rã Cholesky tìm ma trận tam giác dưới <span class="math inline">\(\mathbf{L} = \begin{pmatrix} l_{11} &amp; 0 \\ l_{21} &amp; l_{22} \end{pmatrix}\)</span> sao cho <span class="math inline">\(\mathbf{\Sigma} = \mathbf{L}\mathbf{L}^T\)</span>.</li>
+<li>Giả sử kỳ vọng lợi suất ngày bằng <span class="math inline">\(0\)</span> và trong một kịch bản Monte Carlo ta rút được cặp số chuẩn tắc độc lập <span class="math inline">\(\mathbf{z} = \begin{pmatrix} 1.0 \\ -2.0 \end{pmatrix}\)</span>. Hãy tính lợi suất mô phỏng tương quan <span class="math inline">\(\mathbf{r} = \mathbf{L}\mathbf{z}\)</span> cho tài sản A và B, sau đó tính lợi suất danh mục nếu tỷ trọng đầu tư là <span class="math inline">\(w_A = 60\%, w_B = 40\%\)</span>.</li>
+</ol>
+<details class="qf-hint">
+<summary>
+💡 Nhấn để xem Gợi ý từng bước (Mở khi cần)
+</summary>
+<ul>
+<li>
+<strong>Gợi ý 1:</strong> Khai triển <span class="math inline">\(\mathbf{L}\mathbf{L}^T = \begin{pmatrix} l_{11}^2 &amp; l_{11}l_{21} \\ l_{11}l_{21} &amp; l_{21}^2 + l_{22}^2 \end{pmatrix}\)</span> và đồng nhất từng phần tử với <span class="math inline">\(\mathbf{\Sigma}\)</span>.
+</li>
+<li>
+<strong>Gợi ý 2:</strong> Nhân ma trận <span class="math inline">\(\mathbf{r} = \mathbf{L}\mathbf{z}\)</span>, sau đó tính <span class="math inline">\(R_p = w_A r_A + w_B r_B\)</span>.
+</li>
+</ul>
+</details>
+<div class="qf-solution-lock">
+<div class="qf-lock-controls">
+<p><strong>🔒 Lời giải chi tiết (Mở khóa sau khi tự hoàn thành):</strong><br> <span style="font-size:0.88rem; color:#475569;">Nhập mã mở khóa do giảng viên cấp trên lớp:</span><br> <input type="password" placeholder="Nhập mã mở khóa..."> <button type="button" onclick="unlockSolution(this, 'QF2026')">Mở khóa lời giải</button></p>
+</div>
+<div class="qf-solution-content">
+<p>
+<strong>Bước 1 (Phân rã Cholesky):</strong> Từ <span class="math inline">\(\mathbf{L}\mathbf{L}^T = \begin{pmatrix} l_{11}^2 &amp; l_{11}l_{21} \\ l_{11}l_{21} &amp; l_{21}^2 + l_{22}^2 \end{pmatrix} = \begin{pmatrix} 0.0004 &amp; 0.0003 \\ 0.0003 &amp; 0.0009 \end{pmatrix}\)</span>:
+</p>
+<ul>
+<li>
+<span class="math inline">\(l_{11} = \sqrt{0.0004} = \mathbf{0.02}\)</span>
+</li>
+<li>
+<span class="math inline">\(l_{21} = \frac{0.0003}{0.02} = \mathbf{0.015}\)</span>
+</li>
+<li>
+<span class="math inline">\(l_{22} = \sqrt{0.0009 - 0.015^2} = \sqrt{0.000675} \approx \mathbf{0.02598}\)</span>
+</li>
+</ul>
+<p>
+Vậy <span class="math inline">\(\mathbf{L} \approx \begin{pmatrix} 0.020 &amp; 0 \\ 0.015 &amp; 0.02598 \end{pmatrix}\)</span>.
+</p>
+<p>
+<strong>Bước 2 (Tạo lợi suất tương quan &amp; Lợi suất danh mục):</strong>
+</p>
+<ul>
+<li>
+<span class="math inline">\(r_A = 0.020 \times 1.0 = \mathbf{0.020}\)</span> (<span class="math inline">\(+2.0\%\)</span>)
+</li>
+<li>
+<span class="math inline">\(r_B = 0.015 \times 1.0 + 0.02598 \times (-2.0) = 0.015 - 0.05196 = \mathbf{-0.03696}\)</span> (<span class="math inline">\(-3.696\%\)</span>)
+</li>
+<li>
+Lợi suất danh mục: <span class="math inline">\(R_p = 0.60 \times 0.020 + 0.40 \times (-0.03696) = 0.012 - 0.014784 = \mathbf{-0.002784}\)</span> (<span class="math inline">\(-0.278\%\)</span>).
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="qf-exercise">
+<p><strong>Câu 5: Xác định <span class="math inline">\(\text{VaR}\)</span> và <span class="math inline">\(\text{CVaR}\)</span> từ kết quả mô phỏng Monte Carlo</strong></p>
+<p>Chạy <span class="math inline">\(N = 100\)</span> kịch bản Monte Carlo cho mức thay đổi giá trị (P&amp;L, đơn vị: triệu đồng) của một danh mục trị giá <span class="math inline">\(500\text{ triệu đồng}\)</span> trong <span class="math inline">\(1\text{ ngày}\)</span>. Sau khi sắp xếp từ lỗ nặng nhất đến lãi lớn nhất, 8 kịch bản xấu nhất thu được lần lượt là: <span class="math display">\[-35.0,\; -28.4,\; -24.1,\; -21.5,\; -19.0,\; -17.2,\; -15.8,\; -14.0\]</span></p>
+<ol type="1">
+<li>Xác định <span class="math inline">\(\text{VaR}_{95\%}\)</span> (theo số tiền và theo <span class="math inline">\(\%\)</span> giá trị danh mục).</li>
+<li>Tính <span class="math inline">\(\text{CVaR}_{95\%}\)</span> (<em>Expected Shortfall</em>) bằng trung bình các mức lỗ nằm ở phần đuôi xấu hơn ngưỡng <span class="math inline">\(\text{VaR}\)</span> (tính trên 5 kịch bản tệ nhất).</li>
+<li>Giải thích vì sao <span class="math inline">\(\text{CVaR}\)</span> được xem là thước đo rủi ro chặt chẽ hơn <span class="math inline">\(\text{VaR}\)</span> trong quản trị rủi ro.</li>
+</ol>
+<details class="qf-hint">
+<summary>
+💡 Nhấn để xem Gợi ý từng bước (Mở khi cần)
+</summary>
+<ul>
+<li>
+<strong>Gợi ý 1:</strong> Với <span class="math inline">\(N = 100\)</span> kịch bản và độ tin cậy <span class="math inline">\(95\%\)</span>, mức ý nghĩa <span class="math inline">\(\alpha = 5\%\)</span> ứng với vị trí kịch bản tệ thứ <span class="math inline">\(5\)</span> từ dưới lên.
+</li>
+<li>
+<strong>Gợi ý 2:</strong> <span class="math inline">\(\text{CVaR}_{95\%}\)</span> là trung bình cộng mức lỗ của <span class="math inline">\(5\)</span> kịch bản tệ nhất.
+</li>
+</ul>
+</details>
+<div class="qf-solution-lock">
+<div class="qf-lock-controls">
+<p><strong>🔒 Lời giải chi tiết (Mở khóa sau khi tự hoàn thành):</strong><br> <span style="font-size:0.88rem; color:#475569;">Nhập mã mở khóa do giảng viên cấp trên lớp:</span><br> <input type="password" placeholder="Nhập mã mở khóa..."> <button type="button" onclick="unlockSolution(this, 'QF2026')">Mở khóa lời giải</button></p>
+</div>
+<div class="qf-solution-content">
+<p>
+<strong>Bước 1 (<span class="math inline">\(\text{VaR}_{95\%}\)</span>):</strong> Với <span class="math inline">\(N = 100\)</span> và độ tin cậy <span class="math inline">\(95\%\)</span> (<span class="math inline">\(\alpha = 5\%\)</span>), ngưỡng phân vị thứ <span class="math inline">\(5\)</span> từ dưới lên ứng với kịch bản tệ thứ <span class="math inline">\(5\)</span>: <span class="math inline">\(-19.0\text{ triệu đồng}\)</span>. Do đó, <span class="math inline">\(\text{VaR}_{95\%} = \mathbf{19.0\text{ triệu đồng}}\)</span> (tương ứng <span class="math inline">\(19.0 / 500 = \mathbf{3.80\%}\)</span> giá trị danh mục).
+</p>
+<p>
+<strong>Bước 2 (<span class="math inline">\(\text{CVaR}_{95\%}\)</span>):</strong> Trung bình mức lỗ của 5 kịch bản tệ nhất: <span class="math inline">\(\text{CVaR}_{95\%} = \frac{35.0 + 28.4 + 24.1 + 21.5 + 19.0}{5} = \frac{128.0}{5} = \mathbf{25.6\text{ triệu đồng}}\)</span> (<span class="math inline">\(5.12\%\)</span>).
+</p>
+<p>
+<strong>Bước 3 (Ưu điểm của <span class="math inline">\(\text{CVaR}\)</span>):</strong> <span class="math inline">\(\text{VaR}\)</span> chỉ cho biết ngưỡng lỗ bị vượt qua với xác suất <span class="math inline">\(5\%\)</span>, chứ không cho biết nếu kịch bản xấu xảy ra thì lỗ sâu tới mức nào; ngoài ra <span class="math inline">\(\text{VaR}\)</span> không phải thước đo rủi ro mạch lạc (<em>coherent risk measure</em>), trong khi <span class="math inline">\(\text{CVaR}\)</span> khắc phục được cả hai nhược điểm này.
+</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="sec-4-5-2" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="sec-4-5-2"><span class="header-section-number">4.5.2</span> Hệ thống trắc nghiệm tương tác trực tuyến ôn tập</h3>
+<p><em>(Sinh viên chọn phương án trả lời và nhấn <strong>“Kiểm tra đáp án”</strong> để xem phản hồi ngay trên trang web).</em></p>
+<div class="qf-exercise">
+<strong>Câu 1 (Bloom 1 – Nhớ):</strong> Tên gọi “Monte Carlo” được đặt theo địa danh nổi tiếng nào?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q1" value="A"> A. Một trường đại học ở Anh.</label> <label style="display:block;"><input type="radio" name="c4_q1" value="B"> B. Khu sòng bạc tại Công quốc Monaco.</label> <label style="display:block;"><input type="radio" name="c4_q1" value="C"> C. Một ngọn núi ở Thụy Sĩ.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q1" value="D"> D. Một sàn giao dịch chứng khoán ở Mỹ.</label> <button type="button" onclick="checkQuiz('c4_q1', 'B', 'Tên gọi Monte Carlo được Nicholas Metropolis đặt theo khu sòng bạc nổi tiếng ở Monaco.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q1-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 2 (Bloom 1 – Nhớ):</strong> Thí nghiệm “Kim Buffon” năm 1777 được sử dụng để ước lượng xấp xỉ hằng số toán học nào?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q2" value="A"> A. Số <span class="math inline">\(e\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q2" value="B"> B. Số <span class="math inline">\(\pi\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q2" value="C"> C. Tỷ lệ vàng <span class="math inline">\(\phi\)</span>.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q2" value="D"> D. Hằng số Planck.</label> <button type="button" onclick="checkQuiz('c4_q2', 'B', 'Xác suất kim cắt đường thẳng song song bằng 2/pi, giúp ước lượng số pi qua phép thử ngẫu nhiên.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q2-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 3 (Bloom 1 – Nhớ):</strong> Ai là người tiên phong đưa phương pháp Monte Carlo vào tài chính để định giá quyền chọn vào năm 1977?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q3" value="A"> A. Harry Markowitz.</label> <label style="display:block;"><input type="radio" name="c4_q3" value="B"> B. Fischer Black.</label> <label style="display:block;"><input type="radio" name="c4_q3" value="C"> C. Phelim Boyle.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q3" value="D"> D. Myron Scholes.</label> <button type="button" onclick="checkQuiz('c4_q3', 'C', 'Phelim Boyle công bố bài báo kinh điển Options: A Monte Carlo Approach năm 1977.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q3-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 4 (Bloom 1 – Nhớ):</strong> Hai định lý xác suất nào đóng vai trò nền tảng cho sự hội tụ của phương pháp Monte Carlo?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q4" value="A"> A. Luật số lớn (LLN) và Định lý Giới hạn Trung tâm (CLT).</label> <label style="display:block;"><input type="radio" name="c4_q4" value="B"> B. Định lý Bayes và Bất đẳng thức Cauchy.</label> <label style="display:block;"><input type="radio" name="c4_q4" value="C"> C. Định lý Fermat và Rolle.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q4" value="D"> D. Định lý Pitago và Euler.</label> <button type="button" onclick="checkQuiz('c4_q4', 'A', 'LLN bảo đảm hội tụ về kỳ vọng thực và CLT cung cấp phân phối chuẩn của sai số ước lượng.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q4-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 5 (Bloom 1 – Nhớ):</strong> Tốc độ hội tụ sai số chuẩn của phương pháp Monte Carlo tiêu chuẩn theo số lượng mô phỏng <span class="math inline">\(N\)</span> là bao nhiêu?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q5" value="A"> A. <span class="math inline">\(O(1/N)\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q5" value="B"> B. <span class="math inline">\(O(1/\sqrt{N})\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q5" value="C"> C. <span class="math inline">\(O(1/N^2)\)</span>.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q5" value="D"> D. <span class="math inline">\(O(\ln N)\)</span>.</label> <button type="button" onclick="checkQuiz('c4_q5', 'B', 'Sai số chuẩn của Monte Carlo thô bằng sigma / sqrt(N), độc lập với số chiều d.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q5-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 6 (Bloom 3 – Áp dụng):</strong> Nếu muốn giảm sai số ước lượng của mô phỏng Monte Carlo đi <span class="math inline">\(10\text{ lần}\)</span> (giữ nguyên phương pháp), ta phải tăng số lần chạy mô phỏng <span class="math inline">\(N\)</span> lên bao nhiêu lần?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q6" value="A"> A. <span class="math inline">\(10\text{ lần}\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q6" value="B"> B. <span class="math inline">\(20\text{ lần}\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q6" value="C"> C. <span class="math inline">\(100\text{ lần}\)</span>.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q6" value="D"> D. <span class="math inline">\(1{,}000\text{ lần}\)</span>.</label> <button type="button" onclick="checkQuiz('c4_q6', 'C', 'Do sai số chuẩn tỷ lệ nghịch với căn bậc hai của N, muốn giảm sai số 10 lần cần tăng N lên 10^2 = 100 lần.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q6-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 7 (Bloom 2 – Hiểu):</strong> Ưu thế nổi bật nhất của Monte Carlo so với phương pháp Sai phân hữu hạn (<em>Finite Difference</em>) là gì?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q7" value="A"> A. Không bị ảnh hưởng bởi “lời nguyền đa chiều” khi số biến/tài sản lớn.</label> <label style="display:block;"><input type="radio" name="c4_q7" value="B"> B. Luôn cho kết quả chính xác tuyệt đối không có sai số ngẫu nhiên.</label> <label style="display:block;"><input type="radio" name="c4_q7" value="C"> C. Luôn chạy nhanh hơn với bài toán 1 chiều.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q7" value="D"> D. Không cần sử dụng máy tính.</label> <button type="button" onclick="checkQuiz('c4_q7', 'A', 'Tốc độ hội tụ O(1/sqrt(N)) độc lập với số chiều d, giúp giải các bài toán nhiều tài sản.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q7-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 8 (Bloom 1 – Nhớ):</strong> Trong bộ sinh số giả ngẫu nhiên LCG <span class="math inline">\(X_{n+1} = (a X_n + c) \bmod m\)</span>, giá trị khởi tạo <span class="math inline">\(X_0\)</span> được gọi là gì?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q8" value="A"> A. Modulus.</label> <label style="display:block;"><input type="radio" name="c4_q8" value="B"> B. Multiplier.</label> <label style="display:block;"><input type="radio" name="c4_q8" value="C"> C. Seed (Hạt giống).</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q8" value="D"> D. Increment.</label> <button type="button" onclick="checkQuiz('c4_q8', 'C', 'X_0 là hạt giống (seed), giúp tái lập chính xác chuỗi kịch bản mô phỏng để kiểm toán.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q8-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 9 (Bloom 2 – Hiểu):</strong> Nhược điểm cấu trúc cố hữu của các bộ sinh LCG trong không gian nhiều chiều là gì?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q9" value="A"> A. Các điểm sinh ra có xu hướng nằm trên các siêu phẳng song song (cấu trúc mạng tinh thể).</label> <label style="display:block;"><input type="radio" name="c4_q9" value="B"> B. Không thể tạo ra số thực.</label> <label style="display:block;"><input type="radio" name="c4_q9" value="C"> C. Chu kỳ lặp luôn bằng vô cực.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q9" value="D"> D. Chỉ tạo được số âm.</label> <button type="button" onclick="checkQuiz('c4_q9', 'A', 'Hiện tượng Lattice Structure khiến các bộ số liên tiếp rơi trên các siêu phẳng song song.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q9-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 10 (Bloom 1 – Nhớ):</strong> Trong phương pháp Biến đổi ngược (<em>Inverse Transform</em>), để sinh biến ngẫu nhiên có hàm phân phối tích lũy khả nghịch <span class="math inline">\(F_X(x)\)</span> từ <span class="math inline">\(U \sim U(0, 1)\)</span>, ta thực hiện phép tính nào?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q10" value="A"> A. <span class="math inline">\(X = F_X(U)\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q10" value="B"> B. <span class="math inline">\(X = F_X^{-1}(U)\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q10" value="C"> C. <span class="math inline">\(X = \ln(U)\)</span>.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q10" value="D"> D. <span class="math inline">\(X = U^2\)</span>.</label> <button type="button" onclick="checkQuiz('c4_q10', 'B', 'Áp dụng hàm ngược của hàm phân phối tích lũy: X = F_X^(-1)(U).')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q10-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 11 (Bloom 2 – Hiểu):</strong> Vì sao phương pháp Biến đổi ngược ít thuận tiện khi dùng trực tiếp cho phân phối Chuẩn?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q11" value="A"> A. Vì phân phối chuẩn không có kỳ vọng.</label> <label style="display:block;"><input type="radio" name="c4_q11" value="B"> B. Vì hàm CDF của phân phối chuẩn không có công thức nghịch đảo giải tích sơ cấp.</label> <label style="display:block;"><input type="radio" name="c4_q11" value="C"> C. Vì phân phối chuẩn chỉ nhận giá trị nguyên.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q11" value="D"> D. Vì phân phối chuẩn bị chặn trên bởi <span class="math inline">\(1\)</span>.</label> <button type="button" onclick="checkQuiz('c4_q11', 'B', 'Hàm Phi(x) không có biểu thức nghịch đảo đóng sơ cấp nên người ta thường dùng Box-Muller hoặc Marsaglia.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q11-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 12 (Bloom 1 – Nhớ):</strong> Phương pháp Box–Muller nhận đầu vào là 2 số đều độc lập <span class="math inline">\(U_1, U_2 \sim U(0, 1]\)</span> và trả về kết quả gì?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q12" value="A"> A. 1 biến phân phối Mũ.</label> <label style="display:block;"><input type="radio" name="c4_q12" value="B"> B. 2 biến phân phối Chuẩn tắc <span class="math inline">\(\mathcal{N}(0, 1)\)</span> độc lập.</label> <label style="display:block;"><input type="radio" name="c4_q12" value="C"> C. 2 biến phân phối Poisson.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q12" value="D"> D. 1 biến phân phối Beta.</label> <button type="button" onclick="checkQuiz('c4_q12', 'B', 'Box-Muller biến đổi tọa độ cực từ 2 số đều để sinh đồng thời 2 biến chuẩn tắc độc lập Z1, Z2.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q12-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 13 (Bloom 2 – Hiểu):</strong> Ưu điểm chính của phương pháp Marsaglia Polar Rejection so với Box–Muller cổ điển là gì?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q13" value="A"> A. Loại bỏ việc tính toán các hàm lượng giác sin và cos tốn thời gian.</label> <label style="display:block;"><input type="radio" name="c4_q13" value="B"> B. Không cần sinh số phân phối đều.</label> <label style="display:block;"><input type="radio" name="c4_q13" value="C"> C. Không bao giờ loại bỏ mẫu nào.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q13" value="D"> D. Chỉ cần 1 số đầu vào.</label> <button type="button" onclick="checkQuiz('c4_q13', 'A', 'Marsaglia dùng điểm trong hình tròn đơn vị để thay thế các hàm lượng giác sin, cos bằng phép chia đại số nhanh hơn.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q13-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 14 (Bloom 1 – Nhớ):</strong> Trong phương pháp Chấp nhận – Loại bỏ (<em>Acceptance–Rejection</em>) với hàm bao <span class="math inline">\(M \cdot g(x) \ge f(x)\)</span>, xác suất chấp nhận một mẫu thử là bao nhiêu?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q14" value="A"> A. <span class="math inline">\(M\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q14" value="B"> B. <span class="math inline">\(1/M\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q14" value="C"> C. <span class="math inline">\(1 - M\)</span>.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q14" value="D"> D. <span class="math inline">\(M^2\)</span>.</label> <button type="button" onclick="checkQuiz('c4_q14', 'B', 'Tỷ lệ diện tích dưới đường cong f(x) so với hàm bao M*g(x) chính là 1/M.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q14-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 15 (Bloom 2 – Hiểu):</strong> Số hạng hiệu chỉnh <span class="math inline">\(-\frac{1}{2}\sigma^2\)</span> trong nghiệm chính xác của Chuyển động Brown Hình học <span class="math inline">\(S_{t+\Delta t} = S_t \exp\big((\mu - \frac{1}{2}\sigma^2)\Delta t + \sigma\sqrt{\Delta t}Z_t\big)\)</span> xuất phát từ định lý nào?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q15" value="A"> A. Định lý Pitago.</label> <label style="display:block;"><input type="radio" name="c4_q15" value="B"> B. Bổ đề Itô (<em>Itô’s Lemma</em>).</label> <label style="display:block;"><input type="radio" name="c4_q15" value="C"> C. Định lý Fermat.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q15" value="D"> D. Quy tắc Bayes.</label> <button type="button" onclick="checkQuiz('c4_q15', 'B', 'Áp dụng Bổ đề Itô cho hàm ln(S_t) xuất hiện đạo hàm bậc hai làm sinh ra số hạng -0.5 * sigma^2.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q15-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 16 (Bloom 2 – Hiểu):</strong> So với lược đồ rời rạc hóa Euler–Maruyama, nghiệm giải tích Lognormal cho quá trình GBM có ưu điểm gì?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q16" value="A"> A. Không có sai số rời rạc hóa theo bước thời gian <span class="math inline">\(\Delta t\)</span> và bảo đảm giá luôn dương.</label> <label style="display:block;"><input type="radio" name="c4_q16" value="B"> B. Không cần biến ngẫu nhiên chuẩn.</label> <label style="display:block;"><input type="radio" name="c4_q16" value="C"> C. Luôn cho giá cổ phiếu không đổi.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q16" value="D"> D. Có thể tạo giá âm để mô phỏng lãi suất âm.</label> <button type="button" onclick="checkQuiz('c4_q16', 'A', 'Hàm mũ exp(.) bảo đảm S_t > 0 tuyệt đối và nghiệm khớp phân phối chính xác tại mọi bước dt.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q16-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 17 (Bloom 2 – Hiểu):</strong> Khi định giá quyền chọn bằng mô phỏng Monte Carlo trong thế giới trung lập rủi ro <span class="math inline">\(\mathbb{Q}\)</span>, tham số drift <span class="math inline">\(\mu\)</span> của giá tài sản cơ sở phải được thay bằng đại lượng nào?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q17" value="A"> A. Lãi suất phi rủi ro <span class="math inline">\(r\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q17" value="B"> B. Độ biến động <span class="math inline">\(\sigma\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q17" value="C"> C. Tỷ suất sinh lời kỳ vọng lịch sử.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q17" value="D"> D. Tỷ lệ lạm phát.</label> <button type="button" onclick="checkQuiz('c4_q17', 'A', 'Dưới độ đo trung lập rủi ro Q, lợi suất kỳ vọng của mọi tài sản bằng lãi suất phi rủi ro r.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q17-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 18 (Bloom 1 – Nhớ):</strong> Trong tính toán <span class="math inline">\(\text{VaR}\)</span> danh mục đa tài sản bằng Monte Carlo, kỹ thuật đại số tuyến tính nào được dùng để tạo ra các chuỗi lợi suất có ma trận hiệp phương sai <span class="math inline">\(\mathbf{\Sigma}\)</span> mong muốn?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q18" value="A"> A. Phân rã Cholesky (<span class="math inline">\(\mathbf{\Sigma} = \mathbf{L}\mathbf{L}^T\)</span>).</label> <label style="display:block;"><input type="radio" name="c4_q18" value="B"> B. Hồi quy Logistic.</label> <label style="display:block;"><input type="radio" name="c4_q18" value="C"> C. Phép biến đổi Laplace.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q18" value="D"> D. Lập trình tuyến tính đơn hình.</label> <button type="button" onclick="checkQuiz('c4_q18', 'A', 'Nhân ma trận tam giác dưới L với vectơ chuẩn độc lập z tạo ra vectơ có hiệp phương sai L*L^T = Sigma.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q18-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 19 (Bloom 3 – Áp dụng):</strong> Nếu chạy <span class="math inline">\(10{,}000\)</span> kịch bản Monte Carlo cho lợi nhuận/lỗ danh mục và sắp xếp tăng dần, giá trị <span class="math inline">\(\text{VaR}_{99\%}\)</span> tương ứng với vị trí kịch bản tệ thứ bao nhiêu?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q19" value="A"> A. Thứ <span class="math inline">\(10\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q19" value="B"> B. Thứ <span class="math inline">\(100\)</span>.</label> <label style="display:block;"><input type="radio" name="c4_q19" value="C"> C. Thứ <span class="math inline">\(500\)</span>.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q19" value="D"> D. Thứ <span class="math inline">\(9{,}900\)</span>.</label> <button type="button" onclick="checkQuiz('c4_q19', 'B', 'Mức ý nghĩa alpha = 1% của 10.000 kịch bản tương ứng vị trí 0.01 * 10.000 = 100 từ dưới lên.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q19-feedback">
+
+</div>
+</div>
+<div class="qf-exercise">
+<strong>Câu 20 (Bloom 1 – Nhớ):</strong> Kỹ thuật giảm phương sai nào sử dụng cặp chuỗi cú sốc ngẫu nhiên đối xứng <span class="math inline">\((Z_1, \dots, Z_m)\)</span> và <span class="math inline">\((-Z_1, \dots, -Z_m)\)</span> để làm giảm phương sai của ước lượng Monte Carlo?
+<form style="margin: 0.6rem 0;">
+<label style="display:block;"><input type="radio" name="c4_q20" value="A"> A. Biến đối ngẫu (<em>Antithetic Variates</em>).</label> <label style="display:block;"><input type="radio" name="c4_q20" value="B"> B. Lấy mẫu quan trọng (<em>Importance Sampling</em>).</label> <label style="display:block;"><input type="radio" name="c4_q20" value="C"> C. Bộ sinh LCG.</label> <label style="display:block; margin-bottom:0.5rem;"><input type="radio" name="c4_q20" value="D"> D. Phân rã Cholesky.</label> <button type="button" onclick="checkQuiz('c4_q20', 'A', 'Biến đối ngẫu kết hợp các cặp cú sốc trái dấu Z và -Z để triệt tiêu phương sai ước lượng.')" style="background:#142A43; color:#fff; border:none; padding:0.35rem 0.85rem; border-radius:4px; cursor:pointer; font-weight:600;">Kiểm tra đáp án</button>
+</form>
+<div id="c4_q20-feedback">
+
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-boyle1977" class="csl-entry" role="listitem">
+Boyle, Phelim P. 1977. <span>“Options: A Monte Carlo Approach.”</span> <em>Journal of Financial Economics</em> 4 (3): 323–38.
+</div>
+<div id="ref-giles2008" class="csl-entry" role="listitem">
+Giles, Michael B. 2008. <span>“Multilevel Monte Carlo Path Simulation.”</span> <em>Operations Research</em> 56 (3): 607–17.
+</div>
+<div id="ref-kalos2008" class="csl-entry" role="listitem">
+Kalos, Malvin H., and Paula A. Whitlock. 2008. <em>Monte Carlo Methods</em>. 2nd ed. Wiley-VCH.
+</div>
+<div id="ref-longstaff2001" class="csl-entry" role="listitem">
+Longstaff, Francis A., and Eduardo S. Schwartz. 2001. <span>“Valuing American Options by Simulation: A Simple Least-Squares Approach.”</span> <em>The Review of Financial Studies</em> 14 (1): 113–47.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+// Hàm kiểm tra vị trí thao tác có nằm trong khung code hoặc ô nhập mật khẩu không
+function isAllowedTarget(target) {
+  if (!target) return false;
+  return Boolean(
+    target.closest('pre, code, .sourceCode, div.sourceCode, .code-copy-button, input, textarea')
+  );
+}
+
+function isSelectionInCode() {
+  const sel = window.getSelection();
+  if (!sel || !sel.anchorNode) return false;
+  const el = sel.anchorNode.nodeType === Node.ELEMENT_NODE
+    ? sel.anchorNode
+    : sel.anchorNode.parentElement;
+  return isAllowedTarget(el);
+}
+
+// 1. Chặn chuột phải trên lý thuyết, nhưng cho phép chuột phải -> Copy trong khung code
+document.addEventListener('contextmenu', function (e) {
+  if (!isAllowedTarget(e.target)) {
+    e.preventDefault();
+  }
+});
+
+// 2. Chặn sự kiện copy trên lý thuyết, nhưng cho phép copy code (kể cả bấm nút Copy của Quarto)
+document.addEventListener('copy', function (e) {
+  if (!isAllowedTarget(e.target) && !isSelectionInCode()) {
+    e.preventDefault();
+  }
+});
+
+// 3. Chặn phím tắt sao chép/lưu/in trên lý thuyết, nhưng cho phép Ctrl+C / Cmd+C / Ctrl+A trong khung code
+document.addEventListener('keydown', function (e) {
+  const key = e.key.toLowerCase();
+  const isMod = e.ctrlKey || e.metaKey;
+
+  if (isMod && ['c', 'x', 'a'].includes(key)) {
+    if (isAllowedTarget(e.target) || isSelectionInCode()) {
+      return; // Cho phép copy / chọn toàn bộ bên trong khung code hoặc ô nhập mật khẩu
+    }
+    e.preventDefault();
+    alert('Tài liệu học tập chỉ phục vụ mục đích đọc và tương tác trực tuyến trên lớp.');
+  }
+
+  if (isMod && ['s', 'u', 'p'].includes(key)) {
+    e.preventDefault();
+    alert('Tài liệu học tập chỉ phục vụ mục đích đọc và tương tác trực tuyến trên lớp.');
+  }
+
+  if (e.key === 'F12' || (isMod && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase()))) {
+    e.preventDefault();
+  }
+});
+
+// 4. Hàm mở khóa lời giải chi tiết bằng mật khẩu giảng viên cấp trên lớp
+function unlockSolution(btn, expectedPass) {
+  const container = btn.closest('.qf-solution-lock');
+  const input = container.querySelector('input');
+  const solutionDiv = container.querySelector('.qf-solution-content');
+  
+  if (input.value.trim() === expectedPass) {
+    solutionDiv.style.display = 'block';
+    container.querySelector('.qf-lock-controls').style.display = 'none';
+  } else {
+    alert('Mật khẩu chưa chính xác. Vui lòng nhận mã mở khóa từ giảng viên sau khi hoàn thành bài làm.');
+  }
+}
+
+// 5. Hàm kiểm tra đáp án trắc nghiệm tương tác trực tiếp
+function checkQuiz(quizId, correctOption, explanation) {
+  const selected = document.querySelector(`input[name="${quizId}"]:checked`);
+  const feedback = document.getElementById(`${quizId}-feedback`);
+  if (!selected) {
+    feedback.innerHTML = '<span style="color:#b45309; font-weight:600;">Vui lòng chọn một phương án trước khi kiểm tra.</span>';
+    return;
+  }
+  if (selected.value === correctOption) {
+    feedback.innerHTML = `<div style="color:#15803d; background:#f0fdf4; padding:0.6rem; border-radius:6px; margin-top:0.5rem;"><strong>Chính xác!</strong> ${explanation}</div>`;
+  } else {
+    feedback.innerHTML = `<div style="color:#b91c1c; background:#fef2f2; padding:0.6rem; border-radius:6px; margin-top:0.5rem;"><strong>Chưa chính xác.</strong> Hãy xem lại lý thuyết và thử chọn lại nhé!</div>`;
+  }
+}
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./chuong-3.html" class="pagination-link" aria-label="Chương 3: Tài chính định lượng trong lĩnh vực đầu tư">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chương 3: Tài chính định lượng trong lĩnh vực đầu tư</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
